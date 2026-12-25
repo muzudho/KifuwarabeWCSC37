@@ -1,0 +1,19 @@
+# .NET build output
+bin/
+obj/
+artifacts/
+TestResults/
+*.binlog
+
+# IDE and local settings
+.vs/
+.idea/
+*.user
+*.suo
+
+# Credentials and local configuration
+.env
+.env.*
+*.local.json
+*.pfx
+*.p12
