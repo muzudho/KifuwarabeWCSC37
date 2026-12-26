@@ -15,7 +15,7 @@ GUI は含みません。初期状態では起動メッセージを表示して�
 
 ```powershell
 dotnet build -c Release
-dotnet run --project src/KifuwarabeWCSC37 -c Release --no-build
+dotnet run --project KifuwarabeWCSC37 -c Release --no-build
 ```
 
 表示結果：
@@ -27,5 +27,19 @@ Hello, KifuwarabeWCSC37!
 ## ファイル構成
 
 - `KifuwarabeWCSC37.slnx`: ソリューション
-- `src/KifuwarabeWCSC37/Program.cs`: プログラムの開始位置
-- `src/KifuwarabeWCSC37/KifuwarabeWCSC37.csproj`: プロジェクト設定
+- `KifuwarabeWCSC37/KifuwarabeWCSC37.csproj`: プロジェクト設定
+- `KifuwarabeWCSC37/src/Program.cs`: プログラムの開始位置
+- `KifuwarabeWCSC37/bin/`: ビルド結果（自動生成、Git 管理対象外）
+- `KifuwarabeWCSC37/obj/`: ビルド中間ファイル（自動生成、Git 管理対象外）
+
+ソリューションの下に複数のプロジェクトを追加できる構成です。各プロジェクトの `src/` にはソースコードだけを置き、プロジェクト設定とビルド生成物はその外に配置します。
+
+```text
+KifuwarabeWCSC37.slnx
+KifuwarabeWCSC37/
+  KifuwarabeWCSC37.csproj
+  src/
+    Program.cs
+  bin/
+  obj/
+```
