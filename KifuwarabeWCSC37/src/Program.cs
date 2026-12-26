@@ -1,1 +1,2 @@
-new ResignUsiProgram().Run();
+//new ResignUsiProgram().Run();
+BoardText.Print(new Board());
