@@ -324,6 +324,75 @@ KifuwarabeShogiMaple のソリューションの方が、
 KifuwarabeShogiMaple にソリューションが２つあるのかな（＾～＾）？　おかしいんじゃないか（＾～＾）？  
 
 
+サンキューだぜ（＾▽＾）これで真似しやすくなるぜ（＾▽＾）  
+ほんでお前の書いた Program.cs 見ると、コマンドライン引数で分かれた処理ずらっと書いてるだろ（＾～＾）？  
+真似したくないぜ（＾～＾）  
+usi プロトコルだけ真似たいんだぜ（＾～＾）  
+そうすると、Program.cs のファイルの中身のソースコードの分量を減らして、  
+usi プロトコルのロジックだけ書かれたファイルへ飛んでくれるといいんだが、  
+なんか良い方法ないかだぜ（＾～＾）？  
+
+
+ナイスだぜ（＾▽＾）  
+ほんで、例えばウェブアプリケーションのフロントエンドとかは、  
+* Application
+* Components
+    * Pages
+    * Widgets
+* Domain
+* Infrastructure
+* Presentation
+みたいに、おおよそ責務でフォルダーが分かれてるんだぜ（＾～＾）  
+コンピューター将棋の思考エンジンの場合は GUI が無いから、ロジックばかりになるとおもうんだが、  
+代わりに、一手を指すためのロジックと、利便性やテスト、検証のためのロジックが混ざってるだろ（＾～＾）？  
+上手く分けるアイデアはないかだぜ（＾～＾）？  
+
+
+［ー＿ー］
+**「一手を指す本体」「外との通信」「開発の道具」**の３つに分けると、真似する範囲が分かりやすくなると思うぜ（＾▽＾）
+
+```plaintext
+src/
+  Program.cs
+
+  Engine/                    一手を指す本体
+    Position.cs
+    BeginnerStrategies.cs
+    ...
+
+  Protocol/                  GUIなどとの通信
+    UsiProtocol.cs
+
+  Development/               研究・検証・利便性
+    DevelopmentCommands.cs
+    Research/
+      BudgetResearch.cs
+      PerpetualResearch.cs
+    Regression/
+      BeginnerPawnExchangeRegression.cs
+      ...
+```
+
+依存する方向も決めておくといいぜ。
+- Protocol は Engine に「この局面で一手を選んで」と頼む
+- Development は Engine を動かして調べる
+- Engine は Protocol や Development の存在を知らない
+これなら、お父んは Protocol と Engine を読めば、将棋を指す部分を真似できる。  
+研究や検証のファイルを追う必要がなくなるぜ（＾～＾）
+
+注意したいのは、ファイルの中で責務が混ざっている場合だな。  
+例えば AvoidPolicy.cs に「学習済みデータを使って一手を選ぶ処理」と「棋譜を読んで学習・評価するコマンド」が同居していれば、  
+前者を Engine、後者を Development に分けたい。
+
+最初はこの３分類で十分だと思うぜ。  
+Engine が大きくなってから「局面」「合法手生成」「評価」「探索」に分ければ、空のフォルダーばかり増えずに済むぜ（＾▽＾）
+
+
+（＾～＾）
+良い案だぜ（＾▽＾）  
+KifuwarabeShogiMaple の構成をそのように変えてくれだぜ（＾～＾）  
+
+
 
 🌟TODO:  
 （＾～＾）

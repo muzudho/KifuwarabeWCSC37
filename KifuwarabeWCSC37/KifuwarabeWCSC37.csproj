@@ -9,4 +9,7 @@
   <ItemGroup>
     <Compile Include="src/**/*.cs" />
   </ItemGroup>
+  <ItemGroup>
+    <Folder Include="src\Engine\" />
+  </ItemGroup>
 </Project>
