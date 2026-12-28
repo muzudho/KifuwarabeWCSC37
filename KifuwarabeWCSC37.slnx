@@ -1,3 +1,9 @@
 <Solution>
   <Project Path="KifuwarabeWCSC37/KifuwarabeWCSC37.csproj" />
+  <Folder Name="/KifuwarabeWCSC37 studies/">
+    <File Path="KifuwarabeWCSC37/studies/README.md" />
+    <File Path="KifuwarabeWCSC37/studies/Step01/README.md" />
+    <Project Path="KifuwarabeWCSC37/studies/Step01/Step01.csproj" />
+    <File Path="KifuwarabeWCSC37/studies/Step01/implementation-order.md" />
+  </Folder>
 </Solution>

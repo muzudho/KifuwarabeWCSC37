@@ -1,0 +1,66 @@
+# Step01：USIで接続して投了する
+
+[実装する順番](D:/github.com/muzudho/KifuwarabeShogiMaple/Lessons000_Basic/KifuwarabeShogiMaple.Step01_Resign/starter/implementation-order.md)：**Step01-01** から番号順に進めます。
+
+## 事前準備：共通srcへこの段階を追加する
+
+配布元リポジトリーのルートで実行します。作業先はリポジトリー直下の `lesson-workspace.local.json` に設定します。[設定例](D:/github.com/muzudho/KifuwarabeShogiMaple/Configs/lesson-workspace.example.json)をコピーして編集できます。全段階で同じ設定を指定します。プロジェクトフォルダーはスクリプトが作ります。
+
+```powershell
+python Scripts/Export-Starter.py --step 1 --config lesson-workspace.local.json
+```
+
+これは確認だけです。表示を確認してから `--apply` を付けます。
+
+```powershell
+python Scripts/Export-Starter.py --step 1 --config lesson-workspace.local.json --apply
+```
+
+自作の `src/` を保持して、新しい部品と `studies/Step01/` を追加します。復習用プロジェクトは共通srcへのリンクです。管理下でない既存プロジェクトや異なる内容の同名ファイルには上書きしません。[安全なデプロイと以前の実装の引き継ぎ](D:/github.com/muzudho/KifuwarabeShogiMaple/docs/StarterExport.md)を参照してください。
+
+ソリューションフォルダーの `.slnx` を開き、プロジェクト内の `studies/Step01/README.md` から始めます。元のリポジトリーのstarterを直接編集する方法も使えます。
+
+## この段階の目標
+
+盤面をまだ持たない、投了だけする思考エンジンを作ります。
+
+## 書き始める場所
+
+[starterの案内](D:/github.com/muzudho/KifuwarabeShogiMaple/Lessons000_Basic/KifuwarabeShogiMaple.Step01_Resign/starter/README.md)に、今回編集するファイルとメソッドをまとめています。クラスやフォルダーを最初から作る必要はありません。
+
+## 自分で実装すること
+
+1. 標準入力を１行ずつ読み、空行を読み飛ばして、終了指示まで次の入力を待つ。
+2. usi にはエンジン名・作者名・usiok の３行、isready には readyok を返す。
+3. 通常の go には bestmove resign を１回返す。go mate には checkmate notimplemented を返す。
+4. quit または入力の終端で終了する。position や usi と関係のない入力で落ちない。盤面、探索、後の段階のオプションは持ち込まない。
+
+## 完成の確かめ方
+
+- usi、isready、position startpos、go、quit をそれぞれ別の行で送る。usiok、readyok、bestmove resign が順に現れ、終了すること。
+- 空行をはさんだ入力、go mate、入力の終端でも試す。
+
+お手本を動かす場合は、リポジトリーのルートで次を実行します。自分の実装と出力を比べてください。
+
+```powershell
+dotnet run --project Lessons000_Basic/KifuwarabeShogiMaple.Step01_Resign -c Release
+```
+
+入力例・出力の条件は確認用です。クラス名や処理の書き方まで一致させる必要はありません。まず動作を自分の言葉で説明してから作ってみてください。
+
+## 困ったとき・作り終えたとき
+
+まず [ヒント一覧](../hints/README.md) から、必要な道具の名前や考え方だけ確認できます。
+
+[解答例を開く](D:/github.com/muzudho/KifuwarabeShogiMaple/Lessons000_Basic/KifuwarabeShogiMaple.Step01_Resign/solutions/README.md)。先に自分の実装と違いを予想してから比べましょう。
+
+## 自動で動作を確認する
+
+デプロイ先の作業用ルートで、今回の段階をビルドして確認します。
+
+```powershell
+dotnet build studies/Step01/Step01.csproj -c Release
+python studies/tools/Check-Exercise.py --step 1 --target studies/Step01/bin/Release/net8.0/KifuwarabeStudy.Step01.dll
+```
+
+別の構成で作ったプログラムには、配布元の `Scripts/Check-Exercise.py` に自分のDLLやexeを指定しても使えます。PASSは用意した動作例を通過した意味で、完全性や進捗率ではありません。クラス名や書き方は採点しません。

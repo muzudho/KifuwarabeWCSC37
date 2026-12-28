@@ -1,0 +1,17 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <NoWarn>$(NoWarn);CS0169;CS0414;CS0649</NoWarn>
+    <OutputType>Exe</OutputType>
+    <AssemblyName>KifuwarabeStudy.Step01</AssemblyName>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="Entry.cs" />
+    <Compile Include="../../src/Program.cs" Link="src/Program.cs" />
+    <Compile Include="../../src/Engine/Policy/Step01_Resign/ResignPolicy.cs" Link="src/Engine/Policy/Step01_Resign/ResignPolicy.cs" />
+    <Compile Include="../../src/Protocol/Step01_Resign/ResignUsiProgram.cs" Link="src/Protocol/Step01_Resign/ResignUsiProgram.cs" />
+  </ItemGroup>
+</Project>

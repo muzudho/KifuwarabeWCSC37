@@ -1,0 +1,89 @@
+{
+  "files": {
+    "KifuwarabeWCSC37.csproj": {
+      "mode": "managed",
+      "sha256": "aae1de777c5303f7428c17dfc82bfc16df6f7310565691df549ceb6f87172670"
+    },
+    "README.md": {
+      "mode": "preserve",
+      "sha256": "22e6fdf315bf254246ad4a04b2e8707257e0289ca1fe2d19f0eca813a3c6157c"
+    },
+    "src/Engine/Policy/Step01_Resign/ResignPolicy.cs": {
+      "mode": "preserve",
+      "sha256": "565bc32cea77f911de77d954f634b6cd0f0e06a4b611f995d53c3199779d7c28"
+    },
+    "src/Program.cs": {
+      "mode": "managed",
+      "sha256": "5b4ee6e85c62a92e02a62e49bf9b44cc5cddd935a76d47a21921b2262a2ee531"
+    },
+    "src/Protocol/Step01_Resign/ResignUsiProgram.cs": {
+      "mode": "preserve",
+      "sha256": "394b68222437cc8fc64b0df694965e64e6decad27f68877a9849449e67a9564e"
+    },
+    "studies/Active.props": {
+      "mode": "managed",
+      "sha256": "2559647c230e8a36ab0342089b44dec92703cb9d4df1b7569d825d13b5723283"
+    },
+    "studies/README.md": {
+      "mode": "managed",
+      "sha256": "ca685e9db0eecc2b5229c60d294ba28919f4f15a196078e6412f26eb2ed25eef"
+    },
+    "studies/Step01/Entry.cs": {
+      "mode": "preserve",
+      "sha256": "dab734cfc7c9439bb0afa55ea067b792be9ad0cc3fc60cbdb308bc52881c04d6"
+    },
+    "studies/Step01/README.md": {
+      "mode": "preserve",
+      "sha256": "aebb627a0e92a35401e08f2fa8e18f9d24b1f5f524ad24e0d9fd898f86de2102"
+    },
+    "studies/Step01/Step01.csproj": {
+      "mode": "preserve",
+      "sha256": "8bad3c50bbb34fe6630eecfee9d6ce05114676619d83f3e8d03207606c8e548d"
+    },
+    "studies/Step01/exercises/README.md": {
+      "mode": "preserve",
+      "sha256": "852fe4d34d487cf2a2e30d655b142e8570b741433b5ce96a8ac56f19cfc2b67e"
+    },
+    "studies/Step01/hints/README.md": {
+      "mode": "preserve",
+      "sha256": "0b075d116ffa2a7e9bcb72dd3f3362854618b0a4bf193cfad464ebee2114944f"
+    },
+    "studies/Step01/hints/hint01.md": {
+      "mode": "preserve",
+      "sha256": "bcd847a5694f5f3e81e07f2da5d61255feab8ec3f0668d711c0fe57119182267"
+    },
+    "studies/Step01/hints/hint02.md": {
+      "mode": "preserve",
+      "sha256": "90cfa05c7e0620235654cd06a21f5cdb6c05df59c55be75209d45be0174def99"
+    },
+    "studies/Step01/hints/hint03.md": {
+      "mode": "preserve",
+      "sha256": "563ca4fe2c0561b49b95f2d997e52ee82582d787d91f76c513c8bfb5b7eee0a7"
+    },
+    "studies/Step01/hints/hint04.md": {
+      "mode": "preserve",
+      "sha256": "1c9ae98c4784ee3522b434e850f57018bfa961f99c3901645521887be8eed559"
+    },
+    "studies/Step01/implementation-order.md": {
+      "mode": "preserve",
+      "sha256": "cb56710f91a9f1550b922c49bc929ef142a43174b9bd6b11354ac3b56ae25f38"
+    },
+    "studies/tools/Check-Exercise.py": {
+      "mode": "preserve",
+      "sha256": "43d632fb09c38dbd50cb19a8ebe7f99f2e202ceee81a7c989aabd224daab5ca8"
+    },
+    "studies/tools/Test-Usi.py": {
+      "mode": "preserve",
+      "sha256": "ec6532d759c56a32d730a7087e5a635e05bde390a60a18498b8e485d0829e7ef"
+    },
+    "studies/tools/growth_stage_checks.py": {
+      "mode": "preserve",
+      "sha256": "44dbda43bc162950eac9966037616f8b9689c2c64256a689768e628353380806"
+    }
+  },
+  "project_name": "KifuwarabeWCSC37",
+  "steps": [
+    1
+  ],
+  "version": 1
+}

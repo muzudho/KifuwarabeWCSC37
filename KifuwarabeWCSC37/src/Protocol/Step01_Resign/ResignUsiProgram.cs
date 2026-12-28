@@ -1,42 +1,23 @@
+// Step01: TODOの中身を実装してください。型・定数・フィールドの宣言は記入済みです。
 internal class ResignUsiProgram
 {
     protected virtual string Name => "Kifuwarabe Shogi Maple Resign";
-    protected virtual string ChooseMove() => new ResignPolicy().ChooseMove();
+
+    protected virtual string ChooseMove()
+    {
+        // TODO[Step01-02]: 投了の方策に指し手を問い合わせる。
+        throw new System.NotImplementedException("Step01: ChooseMove を実装してください。");
+    }
 
     public void Run()
     {
-        while (Console.ReadLine() is { } line)
-        {
-            var words = line.Split((char[]?)null, StringSplitOptions.RemoveEmptyEntries);
-            if (words.Length == 0)
-                continue;
-            if (!HandleCommand(words))
-                return;
-            Console.Out.Flush();
-        }
+        // TODO[Step01-04]: 標準入力を１行ずつ読み、HandleCommandに渡す。
+        throw new System.NotImplementedException("Step01: Run を実装してください。");
     }
 
     protected virtual bool HandleCommand(string[] words)
     {
-        switch (words[0])
-        {
-            case "usi":
-                Console.WriteLine("id name " + Name);
-                Console.WriteLine("id author muzudho");
-                Console.WriteLine("usiok");
-                break;
-            case "isready":
-                Console.WriteLine("readyok");
-                break;
-            case "go":
-                if (words.Length > 1 && words[1] == "mate")
-                    Console.WriteLine("checkmate notimplemented");
-                else
-                    Console.WriteLine("bestmove " + ChooseMove());
-                break;
-            case "quit":
-                return false;
-        }
-        return true;
+        // TODO[Step01-03]: usi・isready・go・quitへの返事と、続行するかどうかを決める。
+        throw new System.NotImplementedException("Step01: HandleCommand を実装してください。");
     }
 }
