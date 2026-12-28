@@ -20,6 +20,24 @@ python Scripts/Export-Starter.py --step 1 --config lesson-workspace.local.json -
 
 ソリューションフォルダーの `.slnx` を開き、プロジェクト内の `studies/Step01/README.md` から始めます。元のリポジトリーのstarterを直接編集する方法も使えます。
 
+## 再挑戦：教材を新しい版に更新する
+
+同じ段階にもう一度取り組むとき、配布元の教材が更新されていれば、配布元リポジトリーのルートで次を実行します。まず更新内容を確認します。
+
+```powershell
+python Scripts/Export-Starter.py --config lesson-workspace.local.json --step 1 --refresh
+```
+
+表示を確認してから、`--apply` を付けて反映します。
+
+```powershell
+python Scripts/Export-Starter.py --config lesson-workspace.local.json --step 1 --refresh --apply
+```
+
+配布時から編集していない問題文・ヒント・スケルトンなどを、同じStepフォルダー内で新版に差し替えます。自分で書いたコードやメモは保持します。古いStepフォルダーを丸ごと削除する必要はありません。
+
+**この操作は、自作コードを初期化して最初からやり直す操作ではありません。** 編集済みのファイルは保持されるため、新版と見比べながら取り組んでください。更新後は「実装する順番」の最初の番号から進めます。[更新と保持の詳しい説明](D:/github.com/muzudho/KifuwarabeShogiMaple/docs/StarterExport.md)も参照してください。
+
 ## この段階の目標
 
 盤面をまだ持たない、投了だけする思考エンジンを作ります。

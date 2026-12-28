@@ -34,7 +34,7 @@
     },
     "studies/Step01/README.md": {
       "mode": "preserve",
-      "sha256": "aebb627a0e92a35401e08f2fa8e18f9d24b1f5f524ad24e0d9fd898f86de2102"
+      "sha256": "e91decdbe7d86029d9816fd20553ba9318684f306982c93d9acce3a9ac23cffb"
     },
     "studies/Step01/Step01.csproj": {
       "mode": "preserve",
@@ -42,7 +42,7 @@
     },
     "studies/Step01/exercises/README.md": {
       "mode": "preserve",
-      "sha256": "852fe4d34d487cf2a2e30d655b142e8570b741433b5ce96a8ac56f19cfc2b67e"
+      "sha256": "7e651e52d653e7429f1862ad132bf8bfa25dc03dfa0c0d9c785ac6eb8387f7a9"
     },
     "studies/Step01/hints/README.md": {
       "mode": "preserve",
