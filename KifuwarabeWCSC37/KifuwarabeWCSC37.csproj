@@ -12,6 +12,9 @@
   <ItemGroup>
     <Compile Include="src/**/*.cs" />
     <Compile Include="$(StudyEntryPath)" />
+    <Compile Include="studies/Step*/hints/tasks/*.cs" />
+    <Compile Include="studies/docs/Step*/*.cs" />
+    <None Update="studies/docs/References/*.md" Link="docs/References/%(Filename)%(Extension)" />
     <None Update="ExampleData/**/*" CopyToOutputDirectory="PreserveNewest" />
   </ItemGroup>
 </Project>

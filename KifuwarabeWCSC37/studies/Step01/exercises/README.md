@@ -1,5 +1,9 @@
 # Step01：USIで接続して投了する
 
+[実装し終わったら：ビルドして合否を確認する](#実装後の判定)
+
+改善のため、番号は飛び番になることがあります。抜けた番号を探して実装する必要はありません。実装手順に表示されている課題の順に進めてください。
+
 [実装する順番](D:/github.com/muzudho/KifuwarabeShogiMaple/Lessons000_Basic/KifuwarabeShogiMaple.Step01_Resign/starter/implementation-order.md)：**Step01-01** から番号順に進めます。
 
 ## 事前準備：共通srcへこの段階を追加する
@@ -46,16 +50,33 @@ python Scripts/Export-Starter.py --config lesson-workspace.local.json --step 1 -
 
 [starterの案内](D:/github.com/muzudho/KifuwarabeShogiMaple/Lessons000_Basic/KifuwarabeShogiMaple.Step01_Resign/starter/README.md)に、今回編集するファイルとメソッドをまとめています。クラスやフォルダーを最初から作る必要はありません。
 
+## 課題の範囲
+
+将棋のデータ・ルール・指し手選択とUSIの対局処理を実装します。段階を差し替えるための取り次ぎ、アクセサー、起動・表示・ファイル読込などの共通用具は準備済みです。具体的に書くメソッドは[実装する順番](D:/github.com/muzudho/KifuwarabeShogiMaple/Lessons000_Basic/KifuwarabeShogiMaple.Step01_Resign/starter/implementation-order.md)のチェック項目を確認してください。「準備済み」の項目は実装不要です。
+
 ## 自分で実装すること
 
-1. 標準入力を１行ずつ読み、空行を読み飛ばして、終了指示まで次の入力を待つ。
-2. usi にはエンジン名・作者名・usiok の３行、isready には readyok を返す。
-3. 通常の go には bestmove resign を１回返す。go mate には checkmate notimplemented を返す。
-4. quit または入力の終端で終了する。position や usi と関係のない入力で落ちない。盤面、探索、後の段階のオプションは持ち込まない。
+1. 投了を選ぶ方策を実装し、USIで定められた応答値を返す。値の表記は共通資料で調べる。
+2. 起動確認と準備確認のコマンドに、USI資料U3で定める応答を返す。エンジン名はNameの値、作者名はmuzudhoとする。
+3. 通常の思考開始には投了を１回通知する。詰将棋の解答要求には未対応を通知する。通信上の表記はUSI資料U2・U3で調べる。
+4. 終了コマンドを判別して終了を知らせる。標準入力の読み取りと入力終端の処理は準備済み。盤面・探索・後の段階のオプションは持ち込まない。
+
+5. この段階で扱わないコマンドは応答もエラー表示もせずに無視し、次のコマンドを待つ。未知・未対応であることを理由に例外を投げたり、思考エンジンを終了したりしない。
+
+## Step01-03の実装要件（必須）
+
+この課題は、Step01-01で作った判断を通信処理につなぐ課題です。以下は任意のヒントや備考ではなく、実装するときに守る要件です。
+
+- 通常の go では、準備済みの ChooseMove() を呼び、指し手または投了の応答値を受け取ってください。
+- 受け取った値に bestmove コマンド名を付け、USI仕様の書式で１行だけ標準出力へ送ってください。
+- この通信処理内で投了の応答値を決め打ちせず、Step01-01 の方策による判断を利用してください。
+- go mate は通常の指し手要求と区別し、USI仕様の詰将棋解答が未対応である応答を送ってください。
+
+通信処理は結果をGUIへ伝える担当で、指し手や投了を決める担当ではありません。文字列を直接決め打ちするとStep01-01の方策が使われなくなるため、問い合わせた結果を使ってください。送信する１行の正確な書式は、共通のUSI資料で確認します。
 
 ## 完成の確かめ方
 
-- usi、isready、position startpos、go、quit をそれぞれ別の行で送る。usiok、readyok、bestmove resign が順に現れ、終了すること。
+- usi、isready、position startpos、go、quit をそれぞれ別の行で送る。対応する応答がUSI資料の定義どおりに現れ、終了すること。
 - 空行をはさんだ入力、go mate、入力の終端でも試す。
 
 お手本を動かす場合は、リポジトリーのルートで次を実行します。自分の実装と出力を比べてください。
@@ -72,13 +93,36 @@ dotnet run --project Lessons000_Basic/KifuwarabeShogiMaple.Step01_Resign -c Rele
 
 [解答例を開く](D:/github.com/muzudho/KifuwarabeShogiMaple/Lessons000_Basic/KifuwarabeShogiMaple.Step01_Resign/solutions/README.md)。先に自分の実装と違いを予想してから比べましょう。
 
-## 自動で動作を確認する
+## 実装後の判定
 
-デプロイ先の作業用ルートで、今回の段階をビルドして確認します。
+1. Visual Studioで編集したファイルをすべて保存します。
+2. PowerShellまたはVisual Studioのターミナルで、次の２行を実行します。
+3. デプロイと同じ設定ファイルから対象Stepを探し、ビルドと判定を自動で行います。プロジェクトやDLLのパスを手で合わせる必要はありません。
 
 ```powershell
-dotnet build studies/Step01/Step01.csproj -c Release
-python studies/tools/Check-Exercise.py --step 1 --target studies/Step01/bin/Release/net8.0/KifuwarabeStudy.Step01.dll
+Set-Location -LiteralPath 'D:/github.com/muzudho/KifuwarabeShogiMaple'
+python Scripts/Check-Exercise.py --config lesson-workspace.local.json --step 1
 ```
 
-別の構成で作ったプログラムには、配布元の `Scripts/Check-Exercise.py` に自分のDLLやexeを指定しても使えます。PASSは用意した動作例を通過した意味で、完全性や進捗率ではありません。クラス名や書き方は採点しません。
+設定ファイル名を変えている場合は、`--config`にそのファイルを指定します。設定内の相対パスは、設定ファイルがある場所を基準にします。ビルド構成はReleaseです。Debugを使う場合は`--configuration Debug`を追加します。
+
+DLLの場所は、ビルド後にMSBuildから取得します。対象フレームワーク名や出力先を変えても、ここにDLLのパスを書き直す必要はありません。ビルドに失敗した場合は判定を中止し、古いDLLを判定しません。
+
+自動判定は、必要な入力を自分のプログラムへ送り、出力を確認して終了します。**判定の前にdotnet runで手動起動する必要はありません。**
+
+| 表示 | 判定と次にすること |
+| --- | --- |
+| `PASS Step01: 用意した確認例をすべて通過しました。` | この自動チェックは合格です。問題文の実装要件も確認できたら、次の課題へ進めます。 |
+| `FAIL Step01: ...` | この自動チェックは不合格です。続く説明や実際の出力を読み、実装を直して、保存・ビルド・判定をやり直します。 |
+| `判定中止 Step01: ...` またはビルドエラー | 動作の判定はしていません。設定やビルドエラーを直し、同じコマンドを実行します。 |
+| プロジェクトが見つからない | 設定ファイルの作業先・プロジェクト名と、指定した段階をデプロイ済みかを確認します。 |
+| 対象のDLLが見つからない | 段階番号、ビルド成功、プロジェクトの出力設定を確認します。 |
+
+PASSは用意した動作例を通過した意味です。すべての局面の正しさや、指定したメソッドを使ったかなど、実装の書き方を保証する判定ではありません。問題文の「実装要件（必須）」も自分のコードと照合してください。
+
+USIの段階を手動で起動した場合、画面が止まって見えてもコマンド入力を待っていることがあります。手動確認を終えるときはquitを入力します。自動判定では、この操作も判定ツールが行います。
+
+
+## 実装前に必ず読む仕様
+
+[この段階の仕様一覧](../../docs/Step01/README.md)を開いて、取り組む項目の参照先を確認してください。タスク一覧では `[00]` が実装、`[01]` が出典一覧です。ソリューションエクスプローラーの docs/References で共通資料を開き、指定された節を必ず読んでから実装します。書き方に困ったときだけ `[02]` 以降のヒントを開きます。

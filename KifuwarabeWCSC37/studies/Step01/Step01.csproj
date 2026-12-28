@@ -13,5 +13,8 @@
     <Compile Include="../../src/Program.cs" Link="src/Program.cs" />
     <Compile Include="../../src/Engine/Policy/Step01_Resign/ResignPolicy.cs" Link="src/Engine/Policy/Step01_Resign/ResignPolicy.cs" />
     <Compile Include="../../src/Protocol/Step01_Resign/ResignUsiProgram.cs" Link="src/Protocol/Step01_Resign/ResignUsiProgram.cs" />
+    <Compile Include="hints/tasks/*.cs" />
+    <Compile Include="../docs/Step01/*.cs" Link="docs/%(Filename)%(Extension)" />
+    <None Include="../docs/References/*.md" Link="docs/References/%(Filename)%(Extension)" />
   </ItemGroup>
 </Project>

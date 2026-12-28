@@ -1,11 +1,10 @@
 # 自分で作るきふわらべ
 
+[実装し終わったら：Step01の自動判定](studies/Step01/README.md#実装後の判定)
+
 実装の実体は `src/` の１箇所です。[studiesの案内](studies/README.md)から、問題文・ヒント・段階ごとの復習用プロジェクトを開けます。１つ上のフォルダーのソリューション に本体と各段階の入口をまとめています。
 
-```powershell
-dotnet build KifuwarabeWCSC37.csproj -c Release
-dotnet run --project KifuwarabeWCSC37.csproj -c Release --no-build
-```
+実装後のビルドと判定は、上の「自動判定」の案内で、デプロイと同じ設定ファイルを指定して実行します。プロジェクトやDLLのパスを手で組み立てる必要はありません。
 
 本体はデプロイ済みの最も大きい段階で起動します。次の課題も配布元の `Scripts/Export-Starter.py` で同じ作業用ルートへデプロイします。自作srcは保持され、新しい部品と復習用の入口が増えます。未実装箇所は自分で埋めてください。
 
