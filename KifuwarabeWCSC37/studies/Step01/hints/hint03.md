@@ -10,4 +10,4 @@
 
 ---
 
-[ヒント一覧へ戻る](README.md) ・ [課題文](../exercises/README.md) ・ [前のヒント](hint02.md) ・ [次のヒント](hint04.md)
+[ヒント一覧へ戻る](Step01-Hints.md) ・ [課題文](D:/github.com/muzudho/KifuwarabeShogiMaple/Lessons000_Basic/KifuwarabeShogiMaple.Step01_Resign/Step01-Guide.md#実装すること) ・ [前のヒント](hint02.md) ・ [次のヒント](hint04.md)

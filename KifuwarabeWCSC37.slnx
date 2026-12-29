@@ -1,9 +1,10 @@
 <Solution>
   <Project Path="KifuwarabeWCSC37/KifuwarabeWCSC37.csproj" />
   <Folder Name="/KifuwarabeWCSC37 studies/">
-    <File Path="KifuwarabeWCSC37/studies/README.md" />
-    <File Path="KifuwarabeWCSC37/studies/Step01/README.md" />
+    <File Path="KifuwarabeWCSC37/studies/Study-Guide.md" />
+    <File Path="KifuwarabeWCSC37/studies/Step01/Step01-Guide.md" />
     <Project Path="KifuwarabeWCSC37/studies/Step01/Step01.csproj" />
-    <File Path="KifuwarabeWCSC37/studies/Step01/implementation-order.md" />
+    <File Path="KifuwarabeWCSC37/studies/Step02/Step02-Guide.md" />
+    <Project Path="KifuwarabeWCSC37/studies/Step02/Step02.csproj" />
   </Folder>
 </Solution>

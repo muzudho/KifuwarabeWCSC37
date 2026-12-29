@@ -2,7 +2,7 @@
 
 各項目の参照先を確認し、指定された共通資料の節を読んでから実装してください。ここには課題の答えを抜き出しません。
 
-[共通資料一覧](../../docs/References/README.md)
+[共通資料一覧](../../docs/References/References.md)
 
 - [Step01-01：U2 指し手・特殊な応答・終局通知 / 方策と通信のインターフェース](Step01-01-Spec.cs)
   - [U2 指し手・特殊な応答・終局通知](../../docs/References/USI.md#u2)

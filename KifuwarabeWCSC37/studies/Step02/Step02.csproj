@@ -1,0 +1,20 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <NoWarn>$(NoWarn);CS0169;CS0414;CS0649</NoWarn>
+    <OutputType>Exe</OutputType>
+    <AssemblyName>KifuwarabeStudy.Step02</AssemblyName>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="Entry.cs" />
+    <Compile Include="../../src/Program.cs" Link="src/Program.cs" />
+    <Compile Include="../../src/Development/Examples/BoardText.cs" Link="src/Development/Examples/BoardText.cs" />
+    <Compile Include="../../src/Engine/Foundation/Step02_EmptyBoard/Board.cs" Link="src/Engine/Foundation/Step02_EmptyBoard/Board.cs" />
+    <Compile Include="hints/tasks/*.cs" />
+    <Compile Include="../docs/Step02/*.cs" Link="docs/%(Filename)%(Extension)" />
+    <None Include="../docs/References/*.md" Link="docs/References/%(Filename)%(Extension)" />
+  </ItemGroup>
+</Project>

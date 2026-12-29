@@ -2,6 +2,7 @@
 
 タスク一覧のサブ番号[01]は出典一覧です。読む資料と節を確認してから、共通資料を開いてください。
 
-[共通の参照資料](References/README.md)
+[共通の参照資料](References/References.md)
 
-- [Step01](Step01/README.md)
+- [Step01](Step01/Step01-Specifications.md)
+- [Step02](Step02/Step02-Specifications.md)

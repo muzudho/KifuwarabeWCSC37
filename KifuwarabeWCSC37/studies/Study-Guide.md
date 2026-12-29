@@ -2,4 +2,5 @@
 
 実装は共通の `../src/`、復習の入口は各Stepです。本体は最も大きい段階番号で起動します。
 
-- [Step01](Step01/README.md)
+- [Step01](Step01/Step01-Guide.md)
+- [Step02](Step02/Step02-Guide.md)
