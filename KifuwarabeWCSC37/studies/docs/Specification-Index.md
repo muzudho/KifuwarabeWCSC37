@@ -7,3 +7,4 @@
 - [Step01](Step01/Step01-Specifications.md)
 - [Step02](Step02/Step02-Specifications.md)
 - [Step03](Step03/Step03-Specifications.md)
+- [Step04](Step04/Step04-Specifications.md)

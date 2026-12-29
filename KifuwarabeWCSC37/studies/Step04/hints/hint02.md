@@ -1,0 +1,11 @@
+# Step04・Hint02：数字の空きマスを扱いたいなら
+
+数字１文字が１マスを表すわけではありません。例えば `4` は空き４マスなので、現在の列を４つ進めます。
+
+`'1'`〜`'9'` の範囲かを調べた後なら、文字から `'0'` を引くと数値にできます。数値の変換と、盤の範囲内かの検証は別に考えます。
+
+１段を読み終えたときに列がちょうど９であることも確認してください。
+
+---
+
+[ヒント一覧へ戻る](Step04-Hints.md) ・ [課題文](D:/github.com/muzudho/KifuwarabeShogiMaple/Lessons000_Basic/KifuwarabeShogiMaple.Step04_SfenBoard/Step04-Guide.md#実装すること) ・ [前のヒント](hint01.md) ・ [次のヒント](hint03.md)

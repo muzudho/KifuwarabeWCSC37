@@ -6,7 +6,7 @@
     },
     "README.md": {
       "mode": "preserve",
-      "sha256": "474401af7a4410795e58c7647496e9ed80fa52f25bcf0f63f8390baa4306ed65"
+      "sha256": "a3dfefa899c7cd3dd7fff60d00ec035b702de32edf7ef49aed06397e0fcfc612"
     },
     "src/Development/Examples/BoardText.cs": {
       "mode": "preserve",
@@ -19,6 +19,10 @@
     "src/Engine/Foundation/Step03_InitialPosition/InitialBoard.cs": {
       "mode": "preserve",
       "sha256": "0fd9f79dc497b52d047ca3cedcbdb89dc7f999ddf926c3e4032ec704cdf33e28"
+    },
+    "src/Engine/Foundation/Step04_SfenBoard/SfenBoard.cs": {
+      "mode": "preserve",
+      "sha256": "12b58703e320e19edf23d89c78ca3b03b3e918ad67be0b972793dcc4fd90e19b"
     },
     "src/Engine/Policy/Step01_Resign/ResignPolicy.cs": {
       "mode": "preserve",
@@ -34,7 +38,7 @@
     },
     "studies/Active.props": {
       "mode": "managed",
-      "sha256": "4b930bf28271c263123db2795b655197c53fea343f5bd41bfbf704a65a821e33"
+      "sha256": "4a3e0b4c28838cd259da175738e33129fcd20c8907afbcf9d034af8be31aa196"
     },
     "studies/Step01/Entry.cs": {
       "mode": "preserve",
@@ -224,13 +228,97 @@
       "mode": "preserve",
       "sha256": "e23415a2916dd84af4358c844babec7664c54187d1188e3196ccfac0429c2d27"
     },
+    "studies/Step04/Entry.cs": {
+      "mode": "preserve",
+      "sha256": "51a0a859acc052698ce69f4fa74e1fa3b2b07aa227f1f665b5294c941b15962c"
+    },
+    "studies/Step04/Step04-Guide.md": {
+      "mode": "preserve",
+      "sha256": "fa76ad02d265f7b69ae89e15f340a7cc465b392ed2731e4b51ef48bce5a67a67"
+    },
+    "studies/Step04/Step04.csproj": {
+      "mode": "preserve",
+      "sha256": "ab3c34d4cb89eb8a30dfed1b7b9def98230f9b0e633332789583f9cded9021d5"
+    },
+    "studies/Step04/hints/Step04-Hints.md": {
+      "mode": "preserve",
+      "sha256": "e13ba61fc0dfca4ed3167b25b4c54157c2183182d3d429a36c04e4d075301795"
+    },
+    "studies/Step04/hints/hint01.md": {
+      "mode": "preserve",
+      "sha256": "41229603f2007afd4ac0f04dde448c57e34b8d416d4522642a25b44c042fb113"
+    },
+    "studies/Step04/hints/hint02.md": {
+      "mode": "preserve",
+      "sha256": "94a6b3f62488e7779f762dbaa3962b48ac30293ab1b137e31982188372a34aa7"
+    },
+    "studies/Step04/hints/hint03.md": {
+      "mode": "preserve",
+      "sha256": "b98ff2a4873031852d0b9c1da859df83394d7bb6066687fa109620ca59f081bd"
+    },
+    "studies/Step04/hints/hint04.md": {
+      "mode": "preserve",
+      "sha256": "520c75eddcea7bb1629659b017ba43b21c6f7dfe6fe91b59a398b1999d27d4a0"
+    },
+    "studies/Step04/hints/tasks/Step04-01-Hint01.cs": {
+      "mode": "preserve",
+      "sha256": "278c42f425ad7a960c38cc5bfeb309997f4785dd7a95818a85b43d57fe5bece0"
+    },
+    "studies/Step04/hints/tasks/Step04-01-Hint02.cs": {
+      "mode": "preserve",
+      "sha256": "f8a5de358f2d54f57c70499b6e4ea1c638d479fc8f2d01b5926a19410f52edec"
+    },
+    "studies/Step04/hints/tasks/Step04-01-Hint03.cs": {
+      "mode": "preserve",
+      "sha256": "c33e783b8a50acb412d67a869200d61c4fe3493cb297ed53e54bf43d9d2ca458"
+    },
+    "studies/Step04/hints/tasks/Step04-02-Hint01.cs": {
+      "mode": "preserve",
+      "sha256": "a5ab604f4f11851737bce323e356d1c94bc30aa0cf1c73d9694387133ff43e14"
+    },
+    "studies/Step04/hints/tasks/Step04-02-Hint02.cs": {
+      "mode": "preserve",
+      "sha256": "070bfcc05cf4149452f693d803882888c4d9a9e4debf0ca16d5c322af847945c"
+    },
+    "studies/Step04/hints/tasks/Step04-02-Hint03.cs": {
+      "mode": "preserve",
+      "sha256": "d26250b5994c7f949972e76c2771ff59ff424e67f815a902eaa55826129a1f64"
+    },
+    "studies/Step04/hints/tasks/Step04-03-Hint01.cs": {
+      "mode": "preserve",
+      "sha256": "89fc0693d7296e90ab1e40f31c899037ecca84e38b36b3e456f4b992abfa171c"
+    },
+    "studies/Step04/hints/tasks/Step04-03-Hint02.cs": {
+      "mode": "preserve",
+      "sha256": "85a882c1b4427ded89fbd962870bd663bdf4267f353a52b04f9a518396c3f35a"
+    },
+    "studies/Step04/hints/tasks/Step04-04-Hint01.cs": {
+      "mode": "preserve",
+      "sha256": "a4acda53472c575e4dd933d2a55bdbd3729388a3c28a0d43756730d032a3968d"
+    },
+    "studies/Step04/hints/tasks/Step04-04-Hint02.cs": {
+      "mode": "preserve",
+      "sha256": "2ed3e7c1a9d9a37e82057346a18306d9fe6a245abd81e6007889c6874f157735"
+    },
+    "studies/Step04/hints/tasks/Step04-05-Hint01.cs": {
+      "mode": "preserve",
+      "sha256": "22a1e5baf7863f6a0657707fd3f15ca32fcf5ac81ed2ede57242ea8ec3eb4053"
+    },
+    "studies/Step04/hints/tasks/Step04-05-Hint02.cs": {
+      "mode": "preserve",
+      "sha256": "d0aade7813e6a02961ef728818c2aea4f7db9b7b80782be5bc6f7340b584ba78"
+    },
+    "studies/Step04/hints/tasks/Step04-HintIndex.md": {
+      "mode": "preserve",
+      "sha256": "4af657476158d0a9293dab880514b57eb4021e93ee3d26f8c8c88db9a0157783"
+    },
     "studies/Study-Guide.md": {
       "mode": "managed",
-      "sha256": "007342fc6ea731dde7117e3aebf664ab13ef7785c428a03e08313ff1924717c6"
+      "sha256": "59f9a930eac2fcbe49035c7a00cfbd08fe6a4ee0efdfcd88c5c4b0d9016891a4"
     },
     "studies/docs/References/MapleEngine.md": {
       "mode": "preserve",
-      "sha256": "874cd5c9350e04395054acbdcf7cb08ade84ecc2dc820ce93f91a96e5d482f74"
+      "sha256": "134493349237a45a47c65676e1e6646d37e7bb2207e35c312371cc9a33a1a69f"
     },
     "studies/docs/References/MapleOptions.md": {
       "mode": "preserve",
@@ -246,7 +334,7 @@
     },
     "studies/docs/Specification-Index.md": {
       "mode": "managed",
-      "sha256": "b85c34474fc1b67ecd49616d1550d877d7e42cde29a63e383a52dd2d85f17a26"
+      "sha256": "f5bc14a20308f3fe268181b71789e6d07011e1e6c2298a8b2c48841079d06270"
     },
     "studies/docs/Step01/Step01-01-Spec.cs": {
       "mode": "preserve",
@@ -300,9 +388,33 @@
       "mode": "preserve",
       "sha256": "42baf7ce0f8b221ccef69cdad1655c768d568148fe687bcaacc5b02b5523223f"
     },
+    "studies/docs/Step04/Step04-01-Spec.cs": {
+      "mode": "preserve",
+      "sha256": "e99cb8961f661c96d01f6fb2ab1b4e2fc44b6dc20db4ff433a2a3db3453feb88"
+    },
+    "studies/docs/Step04/Step04-02-Spec.cs": {
+      "mode": "preserve",
+      "sha256": "853bbceffd8248764d4b0ce245be346d70e53c77322f5bd2155cacc22901d847"
+    },
+    "studies/docs/Step04/Step04-03-Spec.cs": {
+      "mode": "preserve",
+      "sha256": "0ba9a36b29cec966ddf5ce2eb7341faded42cd54c274750de8c5ec85d1de8223"
+    },
+    "studies/docs/Step04/Step04-04-Spec.cs": {
+      "mode": "preserve",
+      "sha256": "ee8abef1a7bbd5f13202445274caaf63a4d0f9634b355b2483471b50fd89ec61"
+    },
+    "studies/docs/Step04/Step04-05-Spec.cs": {
+      "mode": "preserve",
+      "sha256": "1bcf257b369bd7f8f9dc3850c5b381101b008fc9cfa05e60e592bdafe368c6f8"
+    },
+    "studies/docs/Step04/Step04-Specifications.md": {
+      "mode": "preserve",
+      "sha256": "5cbaed098ebce4d3b530015f484f9a8485aeea63edd8f9b4fcdff6b6aa772d6e"
+    },
     "studies/tools/Check-Exercise.py": {
       "mode": "preserve",
-      "sha256": "c712055a59f90fe894cdd5c3f1d2dc0d7f2167e27e5db8386be55aeb9eebe8de"
+      "sha256": "5348a172add4d49a0dee04532831bf39c203a45296d69a8598fc32c9316819d0"
     },
     "studies/tools/Test-Usi.py": {
       "mode": "preserve",
@@ -310,7 +422,7 @@
     },
     "studies/tools/growth_stage_checks.py": {
       "mode": "preserve",
-      "sha256": "9a5feaf0ba8c5d0c515ed67874298558efd25a7c7f80bec860120d6a198d8aba"
+      "sha256": "b1cf2c695c92cd3712de56ec9c337946ea473bc9c3c42a253e72d1349c6992d7"
     },
     "studies/tools/lesson_check_workspace.py": {
       "mode": "preserve",
@@ -329,7 +441,8 @@
   "steps": [
     1,
     2,
-    3
+    3,
+    4
   ],
   "version": 1
 }

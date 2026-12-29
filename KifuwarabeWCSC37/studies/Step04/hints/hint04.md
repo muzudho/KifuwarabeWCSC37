@@ -1,0 +1,11 @@
+# Step04・Hint04：検証を入れる位置に迷ったら
+
+「段へ分けた直後」「空きを進めた直後」「駒を置く直前」「１段を読み終えた直後」に分けて、何が不正なら困るかを考えます。
+
+この段階で読むのは駒配置だけです。空の盤も有効なので、「玉がないから不正」という対局用の条件を追加する必要はありません。
+
+平手配置、空の盤、成り駒を含む配置、不正な配置の順で試してみましょう。
+
+---
+
+[ヒント一覧へ戻る](Step04-Hints.md) ・ [課題文](D:/github.com/muzudho/KifuwarabeShogiMaple/Lessons000_Basic/KifuwarabeShogiMaple.Step04_SfenBoard/Step04-Guide.md#実装すること) ・ [前のヒント](hint03.md)

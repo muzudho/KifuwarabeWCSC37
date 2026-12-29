@@ -1,0 +1,11 @@
+# Step04・Hint03：成り駒の + を扱いたいなら
+
+`+` は、それだけで１マスを使う記号ではありません。「次の駒は成っている」と覚える状態にできます。
+
+状態を覚える道具には `bool` があります。次の駒を置いたら状態を戻します。
+
+成れない駒の前の `+`、最後に残った `+`、続けて現れた `+` も考えてみましょう。単に文字数を９にそろえるだけでは、成り駒を正しく数えられません。
+
+---
+
+[ヒント一覧へ戻る](Step04-Hints.md) ・ [課題文](D:/github.com/muzudho/KifuwarabeShogiMaple/Lessons000_Basic/KifuwarabeShogiMaple.Step04_SfenBoard/Step04-Guide.md#実装すること) ・ [前のヒント](hint02.md) ・ [次のヒント](hint04.md)

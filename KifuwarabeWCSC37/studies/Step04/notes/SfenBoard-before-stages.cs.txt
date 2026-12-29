@@ -1,0 +1,141 @@
+// Step04: ３問の番号順に実装します。手番・持ち駒・局面の合法性は扱いません。
+internal static class SfenBoard
+{
+    /// <summary>数字で空マスを進めながら、SFEN盤面を新しい盤に読み込みます。</summary>
+    /// <param name="placement">
+    ///     <pre>
+    ///         SFENの盤面部分だけ。
+    ///
+    ///         例：「9/9/9/9/9/9/9/9/9」。
+    ///         手番・持ち駒・手数は含めません。
+    ///     </pre>
+    /// </param>
+    /// <returns>指定配置の新しい盤。書式が不正なら、FormatExceptionで呼び出し側へ知らせます。</returns>
+    /// <example>
+    ///     <pre>
+    ///         入力
+    ///
+    ///         例：4k4/9/9/9/9/9/9/9/4K4
+    ///         上段の中央にk、下段の中央にKがあり、ほかは空マスです。
+    ///         １問目は玉だけ、２問目以降は対応する駒の種類を増やします。
+    ///     </pre>
+    /// </example>
+    /// <remarks>
+    ///     <pre>
+    ///         作るもの：placementの配置を再現した新しいBoardを返します。
+    ///         Boardは81マスの配列を持ち、new Board()の直後はすべて空です。
+    ///         盤への書き込みはboard[file, rank]を使います。
+    ///
+    ///         offsetは段の文字列の位置、fileは盤の列です。
+    ///         段が「4k4」なら、4は文字では１文字、盤では空の４マスです。
+    ///
+    ///         ReadPieceToken(row, ref offset)は駒１枚の文字列を返し、offsetを次へ進めます。
+    ///         rowが「4k4」、offsetが1なら、戻り値は「k」、呼び出し後のoffsetは2です。
+    ///         refは呼び出し元の変数も変更する指定です。
+    ///         盤には書き込みません。
+    ///         返された駒を盤へ書き込み、盤の列を１マス進めるのはあなたの担当です。
+    ///
+    ///         詳しい説明はstudies/Step04/Step04-Guide.mdのStep04-01を参照してください。
+    ///
+    ///         副作用：新しい盤を作ります。
+    ///         入力文字列は変更しません。
+    ///
+    ///         詳細は <c>docs/References/MapleEngine.md</c>「SFEN盤面の読込」。
+    ///     </pre>
+    /// </remarks>
+    public static Board Read(string placement)
+    {
+        // TODO[Step04-01]-[00]: ■ 実装：数字で空マスを進め、玉だけのSFEN盤面を読み込む。
+        // 実装要件：９段あり、各段が数字の空マスを含めて９マスになることを確認し、過不足はFormatExceptionにする。
+        // 実装要件：数字は1～9だけを空マス数として扱う。文字0は空マス数として認めない。
+        // 実装要件：駒を読むときは準備済みのReadPieceTokenを使う。戻り値とoffsetの変化は、上の説明とドキュメントコメントを参照する。
+        // 実装要件：この問の入力例はK・kと数字だけ。玉の枚数や配置の合法性を判定する必要はない。手番・持ち駒・手数も扱わない。
+        // 補足：placementの配置を新しいBoardへ再現して返します。文字列の位置と盤の列を分けて考えてください。
+        throw new System.NotImplementedException("Step04: Read を実装してください。");
+
+        //string[] ranks = placement.Split('/');
+    }
+
+    /// <summary>成っていない駒の文字を確認し、盤へ置く文字列を返します。</summary>
+    /// <param name="piece">
+    ///     <pre>
+    ///         駒を表す候補の１文字。
+    ///
+    ///         例：P、p、K、k。
+    ///         不正な文字が渡る場合もあります。
+    ///     </pre>
+    /// </param>
+    /// <returns>対応する駒なら、その１文字のstring。不正な文字ならFormatException。</returns>
+    /// <example>
+    ///     <pre>
+    ///         P → "P"
+    ///         p → "p"
+    ///         x → FormatException
+    ///     </pre>
+    /// </example>
+    /// <remarks>
+    ///     <pre>
+    ///         副作用：盤も入力も変更せず、出力もしません。
+    ///
+    ///         詳細は <c>docs/References/MapleEngine.md</c>「SFEN盤面の読込」。
+    ///     </pre>
+    /// </remarks>
+    private static string ReadUnpromotedPiece(char piece)
+    {
+        // TODO[Step04-02]-[00]: ■ 実装：成っていない駒１文字を読み、不正な文字を拒否する。
+        // 実装要件：成っていない全種類の駒を受け付け、大文字・小文字を変えずに１文字のstringを返す。
+        // 実装要件：数字・+・その他の文字は、このメソッドではFormatExceptionにする。数字と+の振り分けは呼び出し側が担当する。
+        throw new System.NotImplementedException("Step04: ReadUnpromotedPiece を実装してください。");
+    }
+
+    /// <summary>成れる駒か確認し、成駒の文字列を返します。</summary>
+    /// <param name="piece">
+    ///     <pre>
+    ///         SFENの+の直後の１文字。
+    ///         +自体は含みません。
+    ///
+    ///         例：P、p、K。
+    ///     </pre>
+    /// </param>
+    /// <returns>成れる駒なら+付きのstring。成れない駒や不正な文字ならFormatException。</returns>
+    /// <example>
+    ///     <pre>
+    ///         P → "+P"
+    ///         p → "+p"
+    ///         K → FormatException
+    ///     </pre>
+    /// </example>
+    /// <remarks>
+    ///     <pre>
+    ///         副作用：盤も入力も変更せず、出力もしません。
+    ///
+    ///         詳細は <c>docs/References/MapleEngine.md</c>「SFEN盤面の読込」。
+    ///     </pre>
+    /// </remarks>
+    private static string ReadPromotedPiece(char piece)
+    {
+        // TODO[Step04-03]-[00]: ■ 実装：成駒を表す文字列を作り、成れない駒を拒否する。
+        // 実装要件：+の直後の１文字を受け取り、成れる駒なら+を付けたstringを返す。大文字・小文字を保つ。
+        // 実装要件：玉・金・その他の文字はFormatExceptionにする。末尾の+の検出は準備済みのReadPieceTokenが担当する。
+        throw new System.NotImplementedException("Step04: ReadPromotedPiece を実装してください。");
+    }
+
+    /// <summary>準備済み：数字以外の箇所から駒１枚を読み、担当するメソッドへ渡します。</summary>
+    /// <param name="row">現在の段の文字列。</param>
+    /// <param name="offset">読む文字の位置。呼び出し後は、駒を読み終えた次の位置になります。</param>
+    /// <returns>盤へ置く文字列。不正な文字や、末尾の+はFormatException。</returns>
+    private static string ReadPieceToken(string row, ref int offset)
+    {
+        char piece = row[offset++];
+        if (piece == '+')
+        {
+            if (offset == row.Length)
+                throw new FormatException("+の後に駒文字が必要です。");
+            return ReadPromotedPiece(row[offset++]);
+        }
+        // １問目はこの２種類だけで盤面の読み取りを確認できます。
+        if (piece is 'K' or 'k')
+            return piece.ToString();
+        return ReadUnpromotedPiece(piece);
+    }
+}
