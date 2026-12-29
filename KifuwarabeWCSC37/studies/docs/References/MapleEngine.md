@@ -75,11 +75,19 @@
 
 ## SFEN盤面の読込
 
+### SfenBoardExample.Show（初回レッスン）
+
+- SFENの盤面部分のstringを受け取り、読み取った盤を標準出力へ表示する。戻り値なし。
+- 完成済みのSfenBoard.ReadからBoardを受け取り、その盤をBoardText.Printへ渡す。
+- 不正な入力のFormatExceptionは呼び出し元へ伝える。内部の解析処理は実装しない。
+
 ### SfenBoard.Read
 
 - SFENの盤面部分だけをstringで受け取り、Boardを返す。
 - /区切りで９段。1～9は連続する空マス数、PLNSGBRKと小文字版は駒、+は直後の駒の成りを表す。
 - 各段はちょうど９マス。成れる文字はPLNSBRと小文字版。段数、幅、駒文字、末尾の+などが不正ならFormatException。手番・持ち駒や局面の合法性はまだ検証しない。
+
+初回はこの入力と結果だけを使う。以下の内部メソッドは完成済みの部品であり、初回の課題ではない。自作する場合はAdvanced/SfenParserの発展課題に取り組む。
 
 ### SfenBoard.ReadUnpromotedPiece
 

@@ -1,5 +1,2 @@
-// TODO[Step04-03]-[03]: ・ ヒント：段の番号順に呼ぶループを忘れたら
-
-#region ヒント本文
-// 例：for (int i = 0; i < items.Length; i++) で配列の番号順に処理できます。各段の処理は完成したReadRankに任せます。
-#endregion
+// Step04-03 は準備済みです。実装課題とヒントのタスク登録は終了しました。
+// 完成済みのSFENパーサー内部。自作はAdvanced/SfenParserの任意の発展課題。

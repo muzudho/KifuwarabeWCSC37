@@ -24,28 +24,6 @@ def board_rows(output):
     return rows
 
 
-def check_sfen_exercise(exercise, run):
-    """Exercise 1/2 test small functions through the supplied lesson entry."""
-    require(exercise in range(1, 6), 'Step04の課題番号は1～5です。')
-    for digit in '149':
-        require(run('--lesson-exercise', '1', digit).strip() == digit,
-                '数字１文字を空マスの個数として返してください。')
-    for bad in ['0', 'x', '+']:
-        run('--lesson-exercise', '1', bad, ok=False)
-    if exercise >= 2:
-        for row, column, piece in [('4k4', 4, 'k'), ('K8', 0, 'K'), ('8K', 8, 'K')]:
-            expected = [line[:] for line in EMPTY]
-            expected[4][column] = piece
-            require(board_rows(run('--lesson-exercise', '2', row)) == expected,
-                    '１段だけ読み、指定された段の指定された列に玉を置いてください。')
-        require(board_rows(run('--lesson-exercise', '2', '9')) == EMPTY,
-                '空の１段を読み取れません。')
-        for bad in ['8', '91', '9K']:
-            run('--lesson-exercise', '2', bad, ok=False)
-    if exercise >= 3:
-        check_sfen_board(exercise - 2, run)
-
-
 def check_sfen_board(exercise, run):
     """Cumulative checks, allowing the remaining piece readers to be unfinished."""
     require(exercise in (1, 2, 3), 'Step04の課題番号は1～3です。')

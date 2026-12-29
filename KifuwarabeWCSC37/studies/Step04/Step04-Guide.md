@@ -1,6 +1,6 @@
 # Step04：SFENの駒配置を表示する
 
-数字１文字を数にするところから始め、１段の読み取り、９段の組み合わせへ進みます。小さな処理を完成させて、その処理を次の問で使います。各問の後に判定できます。
+完成済みの部品にSFEN文字列を渡して、返された盤を使います。初回はパーサーの中身を実装しません。学ぶのは、メソッドへの入力と、戻り値を次の処理へ渡すことです。
 
 このステップは、このGuideの上から順に進めてください。
 
@@ -45,7 +45,7 @@ python Scripts/Deploy-Starter.py --config lesson-workspace.local.json --step 4 -
 1. Visual Studioで、このStepの作業用プロジェクトを開きます。
 2. **［表示］→［タスク一覧］** を開きます。ショートカットは **Ctrl+\ を押してから T** です。
 3. **［説明］列を昇順**にして、検索欄へ **`Step04-`** と入力します。
-4. 最初の **Step04-01** から始めます。`[01] 仕様参照`で読む資料・節を確認し、仕様を読んでから`[00] 実装`をダブルクリックします。
+4. 最初の **Step04-06** から始めます。`[01] 仕様参照`で読む資料・節を確認し、仕様を読んでから`[00] 実装`をダブルクリックします。
 
 `[02]`以降のヒントは、困ったときだけ開きます。本文は別のC#ファイルの `#region ヒント本文` にあります。実装するのは `[00]` の箇所です。
 
@@ -55,15 +55,10 @@ python Scripts/Deploy-Starter.py --config lesson-workspace.local.json --step 4 -
 
 ## 実装すること
 
-1. 数字１文字を空マス数に変える。
-2. １段だけ読み、盤に玉を置く。
-3. １段を読む処理を使い、９段の盤を作る。
-4. 成っていない駒を追加し、不正な文字を拒否する。
-5. 成駒を追加する。
+1. SfenBoard.Readへ盤面の文字列を渡し、返されたBoardを受け取る。
+2. 受け取ったBoardを表示する。
 
-１～３問目の入力例には数字とK・kを使います。玉の枚数や配置の合法性は調べません。手番・持ち駒・手数も対象外です。
-
-教材改善により、旧Step04の課題番号は付け直しています。以前のRead全体を一度に実装する必要はありません。
+数字の解釈・成駒の読み取り・不正文字の検査は完成済みです。旧Step04-01～05は初回の実装対象から外しました。最初の課題はStep04-06です。
 
 使う土台：Step02の盤を利用する。Step03の初期配置生成への依存は不要。
 
@@ -71,106 +66,38 @@ python Scripts/Deploy-Starter.py --config lesson-workspace.local.json --step 4 -
 
 ## 実装する順番
 
-- [ ] **Step04-01** [SfenBoard.cs](../../src/Engine/Foundation/Step04_SfenBoard/SfenBoard.cs) — `ReadEmptyCount`
-  数字１文字を、空マスの数に変える。
+- [ ] **Step04-06** [SfenBoardExample.cs](../../src/Development/Examples/SfenBoardExample.cs) — `Show`
+  SFENを完成済みの部品で読み、返された盤を表示する。
 
   **今回作るもの**
 
-  盤はまだ操作しません。`digit`に入った１文字から、空マスの個数を返します。例えば`'4'`なら整数の`4`です。
-  ここを完成させると、次の問で「盤の列をいくつ進めるか」が分かるようになります。
+  placementの配置を画面に表示します。完成済みの`SfenBoard.Read`へ文字列を渡すと、駒を配置した新しい`Board`が返ります。
+  そのBoardを変数で受け取り、使い慣れた`BoardText.Print`へ渡してください。パーサーの中を読む必要はありません。
+
+  **入力と結果の例**
+
+  `"9/9/9/9/9/9/9/9/9"`を渡すと空の盤が返ります。`"4k4/9/9/9/9/9/9/9/4K4"`なら上段の中央にk、下段の中央にKがある盤です。
+  手番・持ち駒・手数は含めません。不正な盤面文字列では`FormatException`になります。今回はその例外を捕まえず、呼び出し元へそのまま伝えます。
 
   **実装要件（必須）：**
 
-  - 数字の文字1～9を整数1～9へ変える。0や数字以外はFormatExceptionにする。
+  - SfenBoard.Read(placement)を呼び、返されたBoardを変数で受け取る。
+  - 受け取ったBoardをBoardText.Printへ渡す。パース処理や盤への駒の配置は実装しない。
 
-  **実装前に必ず読む：** [仕様参照](../docs/Step04/Step04-01-Spec.cs)
-
-  **ここまでの判定：** 配布元リポジトリーのルートで実行します。後の問が未実装でも、この問までを判定できます。
-
-  ```powershell
-  python Scripts/Check-Exercise.py --config lesson-workspace.local.json --step 4 --exercise 1
-  ```
-
-- [ ] **Step04-02** [SfenBoard.cs](../../src/Engine/Foundation/Step04_SfenBoard/SfenBoard.cs) — `ReadRank`
-  １段分の文字列を読み、盤の指定した段に駒を置く。
-
-  **今回作るもの**
-
-  新しい盤は呼び出し側が用意します。あなたは渡された`board`の１段だけを書き換えます。`row`が`"4k4"`なら、空の４マス、後手玉１枚、空の４マスです。
-
-  **使うデータと道具**
-
-  盤は81マスの配列を持ち、`board[file, rank] = "k";`で１マスに書き込めます。ここで管理する位置は盤の列`file`だけです。
-  準備済みの`ReadTokens(row)`は、`"4k4"`を`"4"`、`"k"`、`"4"`の順に渡します。文字列の位置を管理する必要はありません。
-  数字のtokenは`ReadEmptyCount(token[0])`で数にします。駒のtokenは`ReadPieceToken(token)`で盤へ入れるstringにします。この道具は盤には書き込みません。
-  呼び出し例は`foreach (string token in ReadTokens(row))`です。このループの中で、数字なら列を進め、駒なら盤へ置きます。
-
-  **実装要件（必須）：**
-
-  - 数字の個数はReadEmptyCountで求め、空マスの分だけfileを進める。駒はReadPieceTokenで文字列にしてboard[file, rank]へ置き、fileを１つ進める。
-  - 書き込み前の盤外と、段を読み終えた時点のマス数の過不足はFormatExceptionにする。入力例は数字・K・k。玉の枚数は調べない。
-
-  **実装前に必ず読む：** [仕様参照](../docs/Step04/Step04-02-Spec.cs)
-
-  **ここまでの判定：** 配布元リポジトリーのルートで実行します。後の問が未実装でも、この問までを判定できます。
-
-  ```powershell
-  python Scripts/Check-Exercise.py --config lesson-workspace.local.json --step 4 --exercise 2
-  ```
-
-- [ ] **Step04-03** [SfenBoard.cs](../../src/Engine/Foundation/Step04_SfenBoard/SfenBoard.cs) — `Read`
-  １段を読む処理を使って、９段分の盤を作って返す。
-
-  **今回作るもの**
-
-  `placement`の配置を再現した新しいBoardを返します。空のBoardを作り、文字列を`/`で分けるところは準備済みです。
-  あなたは段番号`rank`を使って完成済みの`ReadRank`を９回呼び、最後に盤を返します。文字や駒の読み取りは前の問に任せます。
-
-  **実装要件（必須）：**
-
-  - 用意済みのrowsを、rankが0～8の順にReadRank(board, rank, rows[rank])へ渡す。最後にboardを返す。
-
-  **実装前に必ず読む：** [仕様参照](../docs/Step04/Step04-03-Spec.cs)
-
-  **ここまでの判定：** 配布元リポジトリーのルートで実行します。後の問が未実装でも、この問までを判定できます。
-
-  ```powershell
-  python Scripts/Check-Exercise.py --config lesson-workspace.local.json --step 4 --exercise 3
-  ```
-
-- [ ] **Step04-04** [SfenBoard.cs](../../src/Engine/Foundation/Step04_SfenBoard/SfenBoard.cs) — `ReadUnpromotedPiece`
-  成っていない駒１文字を読み、不正な文字を拒否する。
-
-  **実装要件（必須）：**
-
-  - 成っていない全種類の駒を受け付け、大文字・小文字を変えずに１文字のstringを返す。
-  - 数字・+・その他の文字は、このメソッドではFormatExceptionにする。数字や+の振り分けは準備済みの道具が担当する。
-
-  **実装前に必ず読む：** [仕様参照](../docs/Step04/Step04-04-Spec.cs)
-
-  **ここまでの判定：** 配布元リポジトリーのルートで実行します。後の問が未実装でも、この問までを判定できます。
-
-  ```powershell
-  python Scripts/Check-Exercise.py --config lesson-workspace.local.json --step 4 --exercise 4
-  ```
-
-- [ ] **Step04-05** [SfenBoard.cs](../../src/Engine/Foundation/Step04_SfenBoard/SfenBoard.cs) — `ReadPromotedPiece`
-  成駒を表す文字列を作り、成れない駒を拒否する。
-
-  **実装要件（必須）：**
-
-  - +の直後の１文字を受け取り、成れる駒なら+を付けたstringを返す。大文字・小文字を保つ。
-  - 玉・金・その他の文字はFormatExceptionにする。末尾の+の検出は準備済みのReadTokensが担当する。
-
-  **実装前に必ず読む：** [仕様参照](../docs/Step04/Step04-05-Spec.cs)
-
-  **ここまでの判定：** 配布元リポジトリーのルートで実行します。後の問が未実装でも、この問までを判定できます。
-
-  ```powershell
-  python Scripts/Check-Exercise.py --config lesson-workspace.local.json --step 4 --exercise 5
-  ```
+  **実装前に必ず読む：** [仕様参照](../docs/Step04/Step04-06-Spec.cs)
 
 １つ書いたら保存してビルドします。途中では、未実装のメソッドを呼ぶとNotImplementedExceptionで止まることがあります。一覧が終わったら、次の自動判定へ進みます。
+
+<details>
+<summary>準備済みの部品（実装不要）</summary>
+
+- Step04-01：`ReadEmptyCount` — 完成済みのSFENパーサー内部。自作はAdvanced/SfenParserの任意の発展課題。
+- Step04-02：`ReadRank` — 完成済みのSFENパーサー内部。自作はAdvanced/SfenParserの任意の発展課題。
+- Step04-03：`Read` — 完成済みのSFENパーサー内部。自作はAdvanced/SfenParserの任意の発展課題。
+- Step04-04：`ReadUnpromotedPiece` — 完成済みのSFENパーサー内部。自作はAdvanced/SfenParserの任意の発展課題。
+- Step04-05：`ReadPromotedPiece` — 完成済みのSFENパーサー内部。自作はAdvanced/SfenParserの任意の発展課題。
+
+</details>
 
 ## 実装後の判定
 
@@ -187,7 +114,7 @@ python Scripts/Check-Exercise.py --config lesson-workspace.local.json --step 4
 
 DLLの場所は、ビルド後にMSBuildから取得します。対象フレームワーク名や出力先を変えても、ここにDLLのパスを書き直す必要はありません。ビルドに失敗した場合は判定を中止し、古いDLLを判定しません。
 
-自動判定は、必要な入力を自分のプログラムへ送り、出力を確認して終了します。**判定の前にdotnet runで手動起動する必要はありません。**
+自動判定は、必要な入力を自分のプログラムへ送り、出力を確認して終了します。確認中は、ビルド・実行ファイルの場所の確認・各動作確認の進捗と経過秒を表示します。時間がかかる処理では約１秒ごとに表示し、最後に全体の経過秒を表示します。**判定の前にdotnet runで手動起動する必要はありません。**
 
 | 表示 | 判定と次にすること |
 | --- | --- |
@@ -204,7 +131,7 @@ USIの段階を手動で起動した場合、画面が止まって見えても�
 <details>
 <summary>手動で確かめる動作例・お手本の実行（任意）</summary>
 
-各問の「ここまでの判定」を使います。５問目が終わったらStep04全体を判定します。
+空の盤・２つの玉・平手初期局面・成駒の配置を、入力例どおりに表示できるか自動判定します。パーサー内部の自作は要求しません。
 
 </details>
 
@@ -215,6 +142,11 @@ USIの段階を手動で起動した場合、画面が止まって見えても�
 - [項目別ヒント](hints/tasks/Step04-HintIndex.md)
 
 仕様には共通の規約が、メソッドのドキュメントコメントには引数・戻り値・副作用が書かれています。実装要件は必須、ヒントは任意です。
+
+## 内部も自作したくなったら（任意）
+
+[発展課題を開く](D:/github.com/muzudho/KifuwarabeShogiMaple/Advanced/SfenParser/Parser-Guide.md)。初回の合格や次のStepへ進むために取り組む必要はありません。
+- [Development/Examples/SfenBoardExample.cs](../../src/Development/Examples/SfenBoardExample.cs)
 - [Engine/Foundation/Step04_SfenBoard/SfenBoard.cs](../../src/Engine/Foundation/Step04_SfenBoard/SfenBoard.cs)
 - [Engine/Foundation/Step02_EmptyBoard/Board.cs](../../src/Engine/Foundation/Step02_EmptyBoard/Board.cs)
 - [Development/Examples/BoardText.cs](../../src/Development/Examples/BoardText.cs)

@@ -11,6 +11,7 @@
   <ItemGroup>
     <Compile Include="Entry.cs" />
     <Compile Include="../../src/Program.cs" Link="src/Program.cs" />
+    <Compile Include="../../src/Development/Examples/SfenBoardExample.cs" Link="src/Development/Examples/SfenBoardExample.cs" />
     <Compile Include="../../src/Engine/Foundation/Step04_SfenBoard/SfenBoard.cs" Link="src/Engine/Foundation/Step04_SfenBoard/SfenBoard.cs" />
     <Compile Include="../../src/Engine/Foundation/Step02_EmptyBoard/Board.cs" Link="src/Engine/Foundation/Step02_EmptyBoard/Board.cs" />
     <Compile Include="../../src/Development/Examples/BoardText.cs" Link="src/Development/Examples/BoardText.cs" />

@@ -1,5 +1,2 @@
-// TODO[Step04-01]-[04]: ・ ヒント：受け付ける範囲の書き方で迷ったら
-
-#region ヒント本文
-// 例：if (ch < '1' || ch > '9') throw new FormatException(); で範囲外を拒否できます。
-#endregion
+// Step04-01 は準備済みです。実装課題とヒントのタスク登録は終了しました。
+// 完成済みのSFENパーサー内部。自作はAdvanced/SfenParserの任意の発展課題。
