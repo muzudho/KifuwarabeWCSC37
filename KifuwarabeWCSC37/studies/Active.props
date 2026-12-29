@@ -1,5 +1,5 @@
 <Project>
   <PropertyGroup>
-    <StudyEntryPath>studies/Step02/Entry.cs</StudyEntryPath>
+    <StudyEntryPath>studies/Step03/Entry.cs</StudyEntryPath>
   </PropertyGroup>
 </Project>

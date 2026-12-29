@@ -16,6 +16,10 @@
       "mode": "preserve",
       "sha256": "ca1511d22f4ffcc9c8da9d136de3cbcb523a900b2076af044c894899a7767e1e"
     },
+    "src/Engine/Foundation/Step03_InitialPosition/InitialBoard.cs": {
+      "mode": "preserve",
+      "sha256": "0fd9f79dc497b52d047ca3cedcbdb89dc7f999ddf926c3e4032ec704cdf33e28"
+    },
     "src/Engine/Policy/Step01_Resign/ResignPolicy.cs": {
       "mode": "preserve",
       "sha256": "42fe27f0b49dc372250cacb9f283ca44cb43368d59bd674a1e4f3d206e1e1147"
@@ -30,7 +34,7 @@
     },
     "studies/Active.props": {
       "mode": "managed",
-      "sha256": "f0653f90c88df0cd50d8c90d7dcea2a424760ff8108da773a24bfd6831375246"
+      "sha256": "4b930bf28271c263123db2795b655197c53fea343f5bd41bfbf704a65a821e33"
     },
     "studies/Step01/Entry.cs": {
       "mode": "preserve",
@@ -176,9 +180,53 @@
       "mode": "preserve",
       "sha256": "5b86c922108c6118b764ab8c6deb2c51eb5ff21007e5ea6745a6ff2a5836903a"
     },
+    "studies/Step03/Entry.cs": {
+      "mode": "preserve",
+      "sha256": "1a1a416a4e4fc2c59aff4cd9bce9fbc88f6a6fd280e59b846e35783cb4cd6f99"
+    },
+    "studies/Step03/Step03-Guide.md": {
+      "mode": "preserve",
+      "sha256": "f4f02ff1cc090362311a879057a33e85a7591602f11e3b7c2ca72dd56c7b4aca"
+    },
+    "studies/Step03/Step03.csproj": {
+      "mode": "preserve",
+      "sha256": "840de16c4a458b1201f84dccf78ac4a5ea361284b9c25778e38ad95463224b12"
+    },
+    "studies/Step03/hints/Step03-Hints.md": {
+      "mode": "preserve",
+      "sha256": "6d2e43f1ef0cee25a955ddecfb2e6dcdcbe7051e1392adbfd338583d41917b1d"
+    },
+    "studies/Step03/hints/hint01.md": {
+      "mode": "preserve",
+      "sha256": "6c87a98b90ff5885970d91cac684d12d9c093190fbd74ab26d8e17e2e1f6fd10"
+    },
+    "studies/Step03/hints/hint02.md": {
+      "mode": "preserve",
+      "sha256": "c49f6ff381e1d43690da0fdde6caf51cd8f4c06ce1c24932e0e8249206517bcb"
+    },
+    "studies/Step03/hints/hint03.md": {
+      "mode": "preserve",
+      "sha256": "bc3238534aaebe6ce3df4fa73789b13a6d2493ab254293d6bb3e3ffaa528e046"
+    },
+    "studies/Step03/hints/hint04.md": {
+      "mode": "preserve",
+      "sha256": "f5c1ddada45476240c8f236e6ec5b987af471e1460d3e05de402b43db8944630"
+    },
+    "studies/Step03/hints/tasks/Step03-01-Hint01.cs": {
+      "mode": "preserve",
+      "sha256": "798f75fef638dad64f3db63e073935e82f618640e7fe392314f6edca2db7ef0f"
+    },
+    "studies/Step03/hints/tasks/Step03-01-Hint02.cs": {
+      "mode": "preserve",
+      "sha256": "d5a44cf69ecbe53f3ca90e66f7f44b64732bf21001538f11651082dd0495bf9e"
+    },
+    "studies/Step03/hints/tasks/Step03-HintIndex.md": {
+      "mode": "preserve",
+      "sha256": "e23415a2916dd84af4358c844babec7664c54187d1188e3196ccfac0429c2d27"
+    },
     "studies/Study-Guide.md": {
       "mode": "managed",
-      "sha256": "df504f95184d2ba9ea671b10995355b5632f7f483327cfe5d54cfd706b762d49"
+      "sha256": "007342fc6ea731dde7117e3aebf664ab13ef7785c428a03e08313ff1924717c6"
     },
     "studies/docs/References/MapleEngine.md": {
       "mode": "preserve",
@@ -198,7 +246,7 @@
     },
     "studies/docs/Specification-Index.md": {
       "mode": "managed",
-      "sha256": "f3e05026509e6090e5dcf385c2d0ddf3b18dd9c073803039aec61e7ed3ffdf7a"
+      "sha256": "b85c34474fc1b67ecd49616d1550d877d7e42cde29a63e383a52dd2d85f17a26"
     },
     "studies/docs/Step01/Step01-01-Spec.cs": {
       "mode": "preserve",
@@ -244,6 +292,14 @@
       "mode": "preserve",
       "sha256": "396c819dc361561b27ef5f07dd4b7eb7a6481218759c6acc7babfc8336bd739e"
     },
+    "studies/docs/Step03/Step03-01-Spec.cs": {
+      "mode": "preserve",
+      "sha256": "93311d205eeb27966f09928cd04c3e1e0ab7d09f3db9f66968ca76eb822726cb"
+    },
+    "studies/docs/Step03/Step03-Specifications.md": {
+      "mode": "preserve",
+      "sha256": "42baf7ce0f8b221ccef69cdad1655c768d568148fe687bcaacc5b02b5523223f"
+    },
     "studies/tools/Check-Exercise.py": {
       "mode": "preserve",
       "sha256": "c712055a59f90fe894cdd5c3f1d2dc0d7f2167e27e5db8386be55aeb9eebe8de"
@@ -272,7 +328,8 @@
   "project_name": "KifuwarabeWCSC37",
   "steps": [
     1,
-    2
+    2,
+    3
   ],
   "version": 1
 }
