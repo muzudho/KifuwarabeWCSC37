@@ -1,0 +1,15 @@
+# Step05・Hint01：局面や着手の部品名を知りたいなら
+
+お手本の既存部品には次の名前があります。これらは.NET標準のクラスではありません。
+
+| 部品 | 用途 |
+|---|---|
+| `Position.FromCommand(...)` | 局面指定を読む |
+| `Position.AllLegalMoves()` | 合法手を列挙する |
+| `Move.ToUsi()` | 着手をUSIの文字列にする |
+
+自作する箇所まで既存の部品を呼ぶだけにする必要はありません。前の段階の盤を土台にし、今回どの振る舞いを作るかを課題文で確認してください。
+
+---
+
+[ヒント一覧へ戻る](Step05-Hints.md) ・ [課題文](D:/github.com/muzudho/KifuwarabeShogiMaple/Lessons000_Basic/KifuwarabeShogiMaple.Step05_LegalMove/Step05-Guide.md#実装すること) ・ [次のヒント](hint02.md)

@@ -6,5 +6,6 @@
     <Project Path="KifuwarabeWCSC37/studies/Step02/Step02.csproj" />
     <Project Path="KifuwarabeWCSC37/studies/Step03/Step03.csproj" />
     <Project Path="KifuwarabeWCSC37/studies/Step04/Step04.csproj" />
+    <Project Path="KifuwarabeWCSC37/studies/Step05/Step05.csproj" />
   </Folder>
 </Solution>
