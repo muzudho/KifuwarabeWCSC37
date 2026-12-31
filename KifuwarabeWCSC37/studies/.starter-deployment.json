@@ -2,11 +2,187 @@
   "files": {
     "KifuwarabeWCSC37.csproj": {
       "mode": "managed",
-      "sha256": "028136a6ba6f8d8f3dacfaebe31b471aa65e098d1785b326132f75b258878b9e"
+      "sha256": "cf81672f0ed2e50e44b1308f5862b4193e31e528b31877616624d7daf8024c9c"
     },
     "README.md": {
       "mode": "preserve",
-      "sha256": "a3dfefa899c7cd3dd7fff60d00ec035b702de32edf7ef49aed06397e0fcfc612"
+      "sha256": "fdb9dc2e71e3b710c78090d7db985a45273848feff1cb0fd8afa66fcc02f79c3"
+    },
+    "libraries/KifuwarabeShogiMaple.Library/Generated/Borrowed.Search.cs": {
+      "mode": "managed",
+      "sha256": "a99cc8465ed13140c9c5eafc55229063f843d03b7bbcef3eff67f04013417e16"
+    },
+    "libraries/KifuwarabeShogiMaple.Library/Generated/Development/DevelopmentCommands.cs": {
+      "mode": "managed",
+      "sha256": "2ae9790d210b26b245775245cd3ea1cb52053c670c416e739f5861d747705cce"
+    },
+    "libraries/KifuwarabeShogiMaple.Library/Generated/Development/Examples/BoardText.cs": {
+      "mode": "managed",
+      "sha256": "308140caab8a19c064b73d4e33bd6e751285df0783a94b27ca7144e3a152d4f4"
+    },
+    "libraries/KifuwarabeShogiMaple.Library/Generated/Development/Examples/SfenBoardExample.cs": {
+      "mode": "managed",
+      "sha256": "02192ef77318cfc5bfc6eb5c9ec21acda2f4367dbaffc321ecdce9ef84e91dd9"
+    },
+    "libraries/KifuwarabeShogiMaple.Library/Generated/Development/Regression/BeginnerPawnExchangeRegression.cs": {
+      "mode": "managed",
+      "sha256": "9a444b72a4ebaf52de4058e5c1fa51fcfe03e6f401ecc7a7f7fb377bbe2d3d69"
+    },
+    "libraries/KifuwarabeShogiMaple.Library/Generated/Development/Regression/BishopExchangeRegression.cs": {
+      "mode": "managed",
+      "sha256": "0db8c9349c63ebdc0dceaefedf1c0dad73999f0393ff7fbf9b9ed4b5c1fbfc32"
+    },
+    "libraries/KifuwarabeShogiMaple.Library/Generated/Development/Regression/ForcedMateInThreeRegression.cs": {
+      "mode": "managed",
+      "sha256": "f317e8d72d045c4093561f164896620beb5aa3b76f84a5928a5d5ce625739400"
+    },
+    "libraries/KifuwarabeShogiMaple.Library/Generated/Development/Regression/FourReplyMateRegression.cs": {
+      "mode": "managed",
+      "sha256": "b9a62911201130e0c293d710df0faa0a8ee2b4ec5fa967a2bcc347f9a99c4851"
+    },
+    "libraries/KifuwarabeShogiMaple.Library/Generated/Development/Regression/LegalityRegression.cs": {
+      "mode": "managed",
+      "sha256": "32db579d1c31d83f4f49a4962a7e1a2c753747c10defdb41a8b80952f155cb3b"
+    },
+    "libraries/KifuwarabeShogiMaple.Library/Generated/Development/Regression/NonPerpetualRepetitionRegression.cs": {
+      "mode": "managed",
+      "sha256": "06dd582e41ab1cc5d391cd4a5a4f2d285649de40add7199ba33b244796397820"
+    },
+    "libraries/KifuwarabeShogiMaple.Library/Generated/Development/Regression/QuietFourfoldRegression.cs": {
+      "mode": "managed",
+      "sha256": "c8fa0c82a27780d83587871a51a30393f25505d9c0792cced1b24760182141e4"
+    },
+    "libraries/KifuwarabeShogiMaple.Library/Generated/Development/Regression/ThinkBudgetRegression.cs": {
+      "mode": "managed",
+      "sha256": "ae1f596cc79769f11654de4bed152beef326540150a582b9622b0fb0bfcb9787"
+    },
+    "libraries/KifuwarabeShogiMaple.Library/Generated/Development/Research/AvoidPolicyResearch.cs": {
+      "mode": "managed",
+      "sha256": "8e96b969ed8de73bec698f983425b9e33313d09b821aba819c5def97aad99db2"
+    },
+    "libraries/KifuwarabeShogiMaple.Library/Generated/Development/Research/BudgetResearch.cs": {
+      "mode": "managed",
+      "sha256": "c23e17cbd019c18e88f4914f790d447b2d6eabd896abfcdbff3de6158874f335"
+    },
+    "libraries/KifuwarabeShogiMaple.Library/Generated/Development/Research/PerpetualResearch.cs": {
+      "mode": "managed",
+      "sha256": "9b020756346a1de2ee77d2b0ea08396cb10e27e0ea48187cad3f033392d9bafc"
+    },
+    "libraries/KifuwarabeShogiMaple.Library/Generated/Engine/Foundation/Step02_EmptyBoard/Board.cs": {
+      "mode": "managed",
+      "sha256": "a77f4cc4bbb0fbf1e79aa99de7fac1eb151948569b90d93e16a4a6df234fbe0d"
+    },
+    "libraries/KifuwarabeShogiMaple.Library/Generated/Engine/Foundation/Step03_InitialPosition/InitialBoard.cs": {
+      "mode": "managed",
+      "sha256": "09a9c98c6a4b004cf7aedbe24e99ad7169ca25572c94e9adcc6b8cf1e9952f29"
+    },
+    "libraries/KifuwarabeShogiMaple.Library/Generated/Engine/Foundation/Step04_SfenBoard/SfenBoard.cs": {
+      "mode": "managed",
+      "sha256": "636d5180a00ab5b4c06bdf75e834c52b12ed5717fdb4e4c8c9785fcf43d6f70e"
+    },
+    "libraries/KifuwarabeShogiMaple.Library/Generated/Engine/Foundation/Step05_LegalPosition/Pieces.cs": {
+      "mode": "managed",
+      "sha256": "95d9f9a78602bbfc44ef0bc82344dd71b119d2b25f2a20430b3964c079cc9ace"
+    },
+    "libraries/KifuwarabeShogiMaple.Library/Generated/Engine/Foundation/Step05_LegalPosition/Position.LegalMoves.cs": {
+      "mode": "managed",
+      "sha256": "5a86256e4782a2866c183634beb1bcf9ece2e16ed5ecf67aaf5548b2117f9c93"
+    },
+    "libraries/KifuwarabeShogiMaple.Library/Generated/Engine/Foundation/Step05_LegalPosition/Position.TimeLimit.cs": {
+      "mode": "managed",
+      "sha256": "396574a4f1e9818953d5acddf4ff6f0b89fd5b0894261fa499ccef1912464f66"
+    },
+    "libraries/KifuwarabeShogiMaple.Library/Generated/Engine/Foundation/Step05_LegalPosition/Position.cs": {
+      "mode": "managed",
+      "sha256": "6779cddb9b9dc1557946e1395a0a0aca9b69662c4f5b6e0734d0e7f56f7bf7ba"
+    },
+    "libraries/KifuwarabeShogiMaple.Library/Generated/Engine/Foundation/Step08_RepetitionHistory/Position.History.cs": {
+      "mode": "managed",
+      "sha256": "33c00b1ba4a12ddd80e2e4b8e17e0013e6f4eb0948e39014a869f1b93ae4cef5"
+    },
+    "libraries/KifuwarabeShogiMaple.Library/Generated/Engine/Policy/Step01_Resign/ResignPolicy.cs": {
+      "mode": "managed",
+      "sha256": "6e176cde55731534c09aaed9faca9d040d3f3f510217f7f8ae7c4b9ed9d29e59"
+    },
+    "libraries/KifuwarabeShogiMaple.Library/Generated/Engine/Policy/Step06_RandomMove/RandomMovePolicy.cs": {
+      "mode": "managed",
+      "sha256": "9d02b2e5c66cbdde98dc301bb8db6ddca0a28737a8bbeea41e35ada1df00f1c0"
+    },
+    "libraries/KifuwarabeShogiMaple.Library/Generated/Engine/Policy/Step07_MaterialGain/MaterialGainPolicy.cs": {
+      "mode": "managed",
+      "sha256": "78b83a6d9b87bab01d24460613aeb5111b549e6fc44173527a516bf4b9b6330b"
+    },
+    "libraries/KifuwarabeShogiMaple.Library/Generated/Engine/Policy/Step07_MaterialGain/Position.Material.cs": {
+      "mode": "managed",
+      "sha256": "052d864e3393a7cef06fd58b4f01aa15cb2a68b47eefd796bb32cb76c54f0a23"
+    },
+    "libraries/KifuwarabeShogiMaple.Library/Generated/Engine/Policy/Step09_PracticeOptions/BeginnerStrategies.cs": {
+      "mode": "managed",
+      "sha256": "b5ddf335e59b77989254c18afaf869f1391dbd5d7fc5136ed6b99df93d6eaaf8"
+    },
+    "libraries/KifuwarabeShogiMaple.Library/Generated/Engine/Policy/Step10_LearnedEvaluation/AvoidPolicy.cs": {
+      "mode": "managed",
+      "sha256": "5668ca6f2d69a2344fc78a2cd3afbc2a9657024e929474daba54013f1d948fb3"
+    },
+    "libraries/KifuwarabeShogiMaple.Library/Generated/Engine/Policy/Step10_LearnedEvaluation/Position.LearnedEvaluation.cs": {
+      "mode": "managed",
+      "sha256": "3ae3952b9caf3323afd5129bb8d9fa54c38be3c8478ac905fa6aacbb801c474d"
+    },
+    "libraries/KifuwarabeShogiMaple.Library/Generated/Engine/Policy/Step11_Search/Position.Search.cs": {
+      "mode": "managed",
+      "sha256": "48ecfbc4c84d7b8ae9fb1b13890b7b90a0e5523540778c55c2659d81f9df1093"
+    },
+    "libraries/KifuwarabeShogiMaple.Library/Generated/Protocol/Step01_Resign/ResignUsiProgram.cs": {
+      "mode": "managed",
+      "sha256": "aaf3308983d0195041285fbb89653816f06fded2a4a84af8f8703ffa480477b4"
+    },
+    "libraries/KifuwarabeShogiMaple.Library/Generated/Protocol/Step06_RandomMove/RandomMoveUsiProgram.cs": {
+      "mode": "managed",
+      "sha256": "6763863aa3606b0271badbbc4971567b29921e6b4ea14e8a713d6bc3cb347896"
+    },
+    "libraries/KifuwarabeShogiMaple.Library/Generated/Protocol/Step07_MaterialGain/MaterialGainUsiProgram.cs": {
+      "mode": "managed",
+      "sha256": "c964bdda72f8bec57965582259445706349b96a7f1d96f30ea34b81ffc69e126"
+    },
+    "libraries/KifuwarabeShogiMaple.Library/Generated/Protocol/Step12_CurrentEngine/UsiProtocol.cs": {
+      "mode": "managed",
+      "sha256": "ae1b2fd80e7f88a705ac1c3a7f31f91237ce0775e93ecd992bda8668f22b83f2"
+    },
+    "libraries/KifuwarabeShogiMaple.Library/Generated/ReferenceApplication.cs": {
+      "mode": "managed",
+      "sha256": "0d245000f0109926b883b87eaa9e0c4c6db661197644f1a772df178edde0a9f3"
+    },
+    "libraries/KifuwarabeShogiMaple.Library/Generated/SearchSettings.cs": {
+      "mode": "managed",
+      "sha256": "0b76230c192d39ca54d616d4a595f49c747c642afa9ed0660a5f26439bc12424"
+    },
+    "libraries/KifuwarabeShogiMaple.Library/KifuwarabeShogiMaple.Library.csproj": {
+      "mode": "managed",
+      "sha256": "6a28e99ac9cc050be4f1a494fdc7fc70707088add93f60e3d343de9bd5c191b6"
+    },
+    "libraries/KifuwarabeShogiMaple.Library/Library-Guide.md": {
+      "mode": "managed",
+      "sha256": "d868fc389b6b89521b477be97ba96e814e1cc96f66bd49dc5e9254d0d265fe5c"
+    },
+    "libraries/KifuwarabeShogiMaple.Library/src/Borrowed.cs": {
+      "mode": "managed",
+      "sha256": "504206b6ccdf2243f546d74a6cbd64167997ac898bd64dfd946673840cdd370d"
+    },
+    "libraries/KifuwarabeShogiMaple.Library/src/LessonParts.cs": {
+      "mode": "managed",
+      "sha256": "3a757313950ac5fd53888ef35b67005e00dee5e4b5d71cb782968f1122ecedf3"
+    },
+    "libraries/KifuwarabeShogiMaple.Library/src/Position.Borrowing.cs": {
+      "mode": "managed",
+      "sha256": "511667253db7671885e1eb428142e457823021c35b4007a3aa73144015e7497b"
+    },
+    "libraries/KifuwarabeShogiMaple.Library/src/SearchBudgetExceededException.cs": {
+      "mode": "managed",
+      "sha256": "6be88a537e9d5072110a1f664dddd1569ada3629857257f461c5c4cbd4adafc1"
+    },
+    "libraries/KifuwarabeShogiMaple.Library/src/StudyRunner.cs": {
+      "mode": "managed",
+      "sha256": "f21cc054091b8fbe2b13ce41569298fbea13c7f31ba8ebe1bb12040ea88c7719"
     },
     "src/Development/Examples/BoardText.cs": {
       "mode": "preserve",
@@ -48,6 +224,14 @@
       "mode": "preserve",
       "sha256": "42fe27f0b49dc372250cacb9f283ca44cb43368d59bd674a1e4f3d206e1e1147"
     },
+    "src/Learning/Step04.cs": {
+      "mode": "preserve",
+      "sha256": "258eb2b7d7bb6872fadede4e26dc841f25ac64176d845134ba62b0179fcee844"
+    },
+    "src/Learning/Step05.cs": {
+      "mode": "preserve",
+      "sha256": "879369530d511e50ea81b5a75f2d8ee6c37351bc832e2fc8b78b4f245b55e88b"
+    },
     "src/Program.cs": {
       "mode": "managed",
       "sha256": "c24eb1bc212706fd744106676d44bc50d05c4fa2feb1adf0dad6d85d92c344cd"
@@ -58,7 +242,7 @@
     },
     "studies/Active.props": {
       "mode": "managed",
-      "sha256": "282b8abff5ba9c4c394d170156be477956640616325a0b9b5acb9121a8b33dbe"
+      "sha256": "066d41bd213737107a14829cfc8dbfb03dbfef84c34fe485e8a54bb026c9a940"
     },
     "studies/Step01/Entry.cs": {
       "mode": "preserve",
@@ -344,13 +528,17 @@
       "mode": "preserve",
       "sha256": "0c0634d6227835c0cdc8a3dbf9ae2fb2b486b7e0e30d5a95cec1c203a093999d"
     },
+    "studies/Step05/LibraryEntry.cs": {
+      "mode": "preserve",
+      "sha256": "43a9aea9a892bcd63b999365fece8fb1a417449a89120e92ff6f99e5d6a632ad"
+    },
     "studies/Step05/Step05-Guide.md": {
       "mode": "preserve",
-      "sha256": "212b9c1fbc950d2e132ab1fed96c66efecf7048dc2b38086a6d85549d381f8d6"
+      "sha256": "614f7d9a9ccea50efcbfa966deb569aea9d554f4fcb806fdef220f930568e956"
     },
     "studies/Step05/Step05.csproj": {
       "mode": "preserve",
-      "sha256": "12cbdc505874fc1e3782601e271d98a2a28a6ab3001694f05f2ccbc0bad2f850"
+      "sha256": "3f2d86affe4a7634f1259a653299f350cd1add9051a62792fafd0b7bbaf0c55e"
     },
     "studies/Step05/hints/Step05-Hints.md": {
       "mode": "preserve",
@@ -592,6 +780,30 @@
       "mode": "preserve",
       "sha256": "c3e0aa477c686047b825ebdfbe8c31c2f0d7512baff4c2c567d3d517f279dc1b"
     },
+    "studies/Step05/hints/tasks/Tree-Step05-01-01-01-Hint01.cs": {
+      "mode": "preserve",
+      "sha256": "ca0b2646802de1564dca31c3a6dbdaabcebf5801660f7fb3626ddc28a773f916"
+    },
+    "studies/Step05/hints/tasks/Tree-Step05-01-01-Hint01.cs": {
+      "mode": "preserve",
+      "sha256": "14566387bbce65d335bd60196569cd2f9d240651abe9ef518650cbe1dbe134bb"
+    },
+    "studies/Step05/hints/tasks/Tree-Step05-01-02-Hint01.cs": {
+      "mode": "preserve",
+      "sha256": "8a05584ce885ad1f4bab9d6a804820bfeb9dcf548f20746b104f548024c92dda"
+    },
+    "studies/Step05/hints/tasks/Tree-Step05-01-03-Hint01.cs": {
+      "mode": "preserve",
+      "sha256": "4b05877368eb20bd4ffbcd82d56507f80e813c3cbced96e6e234be2eac13b962"
+    },
+    "studies/Step05/hints/tasks/Tree-Step05-01-04-Hint01.cs": {
+      "mode": "preserve",
+      "sha256": "fab461eaddcb8159a109359d6abb60ff3e993c5952936f04c679c0576eaf311a"
+    },
+    "studies/Step05/hints/tasks/Tree-Step05-01-Hint01.cs": {
+      "mode": "preserve",
+      "sha256": "550a07210810779634a3c1eafc380c2a8c88e2e81b6eb9c887d198a693bb097e"
+    },
     "studies/Study-Guide.md": {
       "mode": "managed",
       "sha256": "bcc5e510bfc7e8a4482142471c96aa8f611d83fe5ad279b1abf5ac28567d1f71"
@@ -610,7 +822,7 @@
     },
     "studies/docs/References/USI.md": {
       "mode": "preserve",
-      "sha256": "c0e17a187975b5981940dd5d1e9e56e1a316b393d3817ffef70d249d4841ac0a"
+      "sha256": "eb6f29c807740a9ce0e2ed1fe4a43e05349952aac034b3d543308594d716b84d"
     },
     "studies/docs/Specification-Index.md": {
       "mode": "managed",
@@ -807,6 +1019,34 @@
     "studies/docs/Step05/Step05-Specifications.md": {
       "mode": "preserve",
       "sha256": "ba9d33b66dd98b532c8ad2bc9477e2c47e9dda5e4e8a4fea2623a8a15fdbfd1e"
+    },
+    "studies/docs/Step05/Tree-References.md": {
+      "mode": "preserve",
+      "sha256": "e4b1f1d83d3c5abf2171cb5b5948438bf1fa0dbcc3025076125951621bc8d1c9"
+    },
+    "studies/docs/Step05/Tree-Step05-01-01-01-Spec.cs": {
+      "mode": "preserve",
+      "sha256": "a0495562fc9cf0e1c6dfb83238cd2171472bba1be4457b2ef76a4e45adaa99ac"
+    },
+    "studies/docs/Step05/Tree-Step05-01-01-Spec.cs": {
+      "mode": "preserve",
+      "sha256": "154ed50b2d008a864e54a9f578a8be8344c55d1143dec14da10ac42e1e7e625a"
+    },
+    "studies/docs/Step05/Tree-Step05-01-02-Spec.cs": {
+      "mode": "preserve",
+      "sha256": "043f3b5f235a57c62bca139cb278ca3734457cd863d7af6c866c9d5f7c10c6c1"
+    },
+    "studies/docs/Step05/Tree-Step05-01-03-Spec.cs": {
+      "mode": "preserve",
+      "sha256": "9fac30bb096e593ff2cbfad10ac0b6e3e32dacbf67b0f16ae1df20a1e5c70d55"
+    },
+    "studies/docs/Step05/Tree-Step05-01-04-Spec.cs": {
+      "mode": "preserve",
+      "sha256": "2fbd194f5f7af86d4782ba24be75e000e4a8507b67c75dbb108bfe0c519e554d"
+    },
+    "studies/docs/Step05/Tree-Step05-01-Spec.cs": {
+      "mode": "preserve",
+      "sha256": "eaede220d554de6a4386deec6abc279e97a38e9bf3ec39d5eb619c3d4b678d71"
     },
     "studies/tools/Check-Exercise.py": {
       "mode": "preserve",

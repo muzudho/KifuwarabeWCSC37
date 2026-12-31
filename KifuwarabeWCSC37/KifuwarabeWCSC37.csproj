@@ -10,10 +10,19 @@
     <NoWarn>$(NoWarn);CS0169;CS0414;CS0649</NoWarn>
   </PropertyGroup>
   <ItemGroup>
-    <Compile Include="src/**/*.cs" />
+    <ProjectReference Include="libraries/KifuwarabeShogiMaple.Library/KifuwarabeShogiMaple.Library.csproj" />
+    <Compile Include="src/**/*.cs" Exclude="src/Development/Examples/BoardText.cs;src/Development/Examples/SfenBoardExample.cs;src/Engine/Foundation/Step02_EmptyBoard/Board.cs;src/Engine/Foundation/Step03_InitialPosition/InitialBoard.cs;src/Engine/Foundation/Step04_SfenBoard/SfenBoard.cs;src/Engine/Foundation/Step05_LegalPosition/Pieces.cs;src/Engine/Foundation/Step05_LegalPosition/Position.LegalMoves.cs;src/Engine/Foundation/Step05_LegalPosition/Position.TimeLimit.cs;src/Engine/Foundation/Step05_LegalPosition/Position.cs;src/Engine/Policy/Step01_Resign/ResignPolicy.cs;src/Protocol/Step01_Resign/ResignUsiProgram.cs" />
     <Compile Include="$(StudyEntryPath)" />
-    <Compile Include="studies/Step*/hints/tasks/*.cs" />
-    <Compile Include="studies/docs/Step*/*.cs" />
+    <Compile Include="studies/Step01/hints/tasks/*.cs" />
+    <Compile Include="studies/docs/Step01/*.cs" />
+    <Compile Include="studies/Step02/hints/tasks/*.cs" />
+    <Compile Include="studies/docs/Step02/*.cs" />
+    <Compile Include="studies/Step03/hints/tasks/*.cs" />
+    <Compile Include="studies/docs/Step03/*.cs" />
+    <Compile Include="studies/Step04/hints/tasks/*.cs" />
+    <Compile Include="studies/docs/Step04/*.cs" />
+    <Compile Include="studies/Step05/hints/tasks/Tree-*.cs" />
+    <Compile Include="studies/docs/Step05/Tree-*.cs" />
     <None Update="studies/docs/References/*.md" Link="docs/References/%(Filename)%(Extension)" />
     <None Update="ExampleData/**/*" CopyToOutputDirectory="PreserveNewest" />
   </ItemGroup>

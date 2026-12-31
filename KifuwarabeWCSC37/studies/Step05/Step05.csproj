@@ -3,23 +3,18 @@
     <TargetFramework>net8.0</TargetFramework>
     <ImplicitUsings>enable</ImplicitUsings>
     <Nullable>enable</Nullable>
-    <NoWarn>$(NoWarn);CS0169;CS0414;CS0649</NoWarn>
     <OutputType>Exe</OutputType>
     <AssemblyName>KifuwarabeStudy.Step05</AssemblyName>
     <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
   </PropertyGroup>
   <ItemGroup>
-    <Compile Include="Entry.cs" />
+    <ProjectReference Include="../../libraries/KifuwarabeShogiMaple.Library/KifuwarabeShogiMaple.Library.csproj" />
+    <Compile Include="LibraryEntry.cs" />
     <Compile Include="../../src/Program.cs" Link="src/Program.cs" />
-    <Compile Include="../../src/Engine/Foundation/Step05_LegalPosition/Pieces.cs" Link="src/Engine/Foundation/Step05_LegalPosition/Pieces.cs" />
-    <Compile Include="../../src/Engine/Foundation/Step05_LegalPosition/Position.cs" Link="src/Engine/Foundation/Step05_LegalPosition/Position.cs" />
-    <Compile Include="../../src/Engine/Foundation/Step05_LegalPosition/Position.LegalMoves.cs" Link="src/Engine/Foundation/Step05_LegalPosition/Position.LegalMoves.cs" />
-    <Compile Include="../../src/Engine/Foundation/Step05_LegalPosition/Position.TimeLimit.cs" Link="src/Engine/Foundation/Step05_LegalPosition/Position.TimeLimit.cs" />
-    <Compile Include="../../src/Engine/Foundation/Step02_EmptyBoard/Board.cs" Link="src/Engine/Foundation/Step02_EmptyBoard/Board.cs" />
-    <Compile Include="../../src/Engine/Foundation/Step03_InitialPosition/InitialBoard.cs" Link="src/Engine/Foundation/Step03_InitialPosition/InitialBoard.cs" />
-    <Compile Include="../../src/Engine/Foundation/Step04_SfenBoard/SfenBoard.cs" Link="src/Engine/Foundation/Step04_SfenBoard/SfenBoard.cs" />
-    <Compile Include="hints/tasks/*.cs" />
-    <Compile Include="../docs/Step05/*.cs" Link="docs/%(Filename)%(Extension)" />
+    <Compile Include="../../src/Learning/Step04.cs" Link="src/Learning/Step04.cs" />
+    <Compile Include="../../src/Learning/Step05.cs" Link="src/Learning/Step05.cs" />
+    <Compile Include="hints/tasks/Tree-*.cs" />
+    <Compile Include="../docs/Step05/Tree-*.cs" Link="docs/%(Filename)%(Extension)" />
     <None Include="../docs/References/*.md" Link="docs/References/%(Filename)%(Extension)" />
   </ItemGroup>
 </Project>

@@ -1,185 +1,124 @@
 # Step05：合法手を一覧にする
 
-盤と駒を表せるようになったので、いよいよ「指してよい手」を作りましょう。思考エンジンが指し手を選ぶための、将棋のルールを組み立てます。
-
-駒の動き、途中の障害物、成り、駒取り、駒打ちを扱い、自分の玉が王手のままになる手などを除きます。１手進めた局面を作ることも、このステップで学びます。
-
-完成すると、指定した局面の合法手を一覧にできます。次は、その中から１手を選んで対局してみます。
-
-このステップは、このGuideの上から順に進めてください。
-
-1. [事前準備](#事前準備)
-2. [タスク一覧を開いて始める](#タスク一覧を開いて始める)
-3. [実装すること](#実装すること)・[実装する順番](#実装する順番)
-4. [実装後の判定](#実装後の判定)
+まず完成済みの「きふわらべ楓」ライブラリーを借りて動かします。入口の課題を終えたら次のStepへ進めます。内部を全部自作する必要はありません。
 
 ## 事前準備
-
-**すでにこのStepをデプロイ済みなら、次の「タスク一覧を開いて始める」へ進みます。**
-
-初めてこのStepに取り組むときは、デプロイと判定に使う設定ファイルを用意し、次のコマンドで配置を確認します。
 
 ```powershell
 Set-Location -LiteralPath 'D:/github.com/muzudho/KifuwarabeShogiMaple'
 python Scripts/Deploy-Starter.py --config lesson-workspace.local.json --step 5
 ```
 
-表示を確認し、配置する場合は `--apply` を付けます。
+表示を確認し、配置するときは同じコマンドに `--apply` を付けます。教材の更新は `--refresh`、再挑戦はGuide末尾を参照してください。自作コードは上書きしません。
 
-```powershell
-python Scripts/Deploy-Starter.py --config lesson-workspace.local.json --step 5 --apply
-```
-
-自作のsrcを保持し、新しい部品とこのStepの入口を追加します。配置後は、作業先のソリューションを開き、Step05プロジェクトの **Step05-Guide.md** から進めてください。
-
-<details>
-<summary>同じStepの教材を新版に更新するとき</summary>
-
-```powershell
-python Scripts/Deploy-Starter.py --config lesson-workspace.local.json --step 5 --refresh
-python Scripts/Deploy-Starter.py --config lesson-workspace.local.json --step 5 --refresh --apply
-```
-
-未編集の教材を更新し、自作コードや追記したメモは保持します。自作コードを初期化してやり直す操作ではありません。
-
-</details>
+旧方式から初めて更新すると、必要な前段階の入口も `src/Learning/` に追加されます。その場合はStep04から現在のStepまで、追加された入口だけを実装してください。古い実装は残りますが、新方式へ自動移植はしません。内部の枝をやり直す必要はありません。
 
 ## タスク一覧を開いて始める
 
-1. Visual Studioで、このStepの作業用プロジェクトを開きます。
-2. **［表示］→［タスク一覧］** を開きます。ショートカットは **Ctrl+\ を押してから T** です。
-3. **［説明］列を昇順**にして、検索欄へ **`Step05-`** と入力します。
-4. 最初の **Step05-01** から始めます。`[01] 仕様参照`で読む資料・節を確認し、仕様を読んでから`[00] 実装`をダブルクリックします。
+1. Visual Studioの［表示］→［タスク一覧］（Ctrl+\、次にT）を開きます。
+2. ［説明］を昇順にし、検索欄へ `Step05-` を入力します。
+3. **Step05-01** の仕様参照を読んでから、実装へ進みます。
+4. 表示されないときはファイルを保存して、このStepのプロジェクトを一度ビルドしてください。
 
-`[02]`以降のヒントは、困ったときだけ開きます。本文は別のC#ファイルの `#region ヒント本文` にあります。実装するのは `[00]` の箇所です。
+`[00]` が実装、`[01]` が仕様参照、`[02]` 以降が任意のヒントです。ヒント本文は別のC#ファイルのregionにあります。
 
-**タスク一覧に出ないときは、ファイルを保存して、このStepのプロジェクトを一度ビルドしてください。** それでも出ない場合は、表示範囲・コメントの選択・検索欄の段階番号を確認します。
+目立つ印の `■` は実装だけに付けます。仕様参照には付けません。
 
-改善のため、番号は飛び番になることがあります。抜けた番号を探して実装する必要はありません。下の一覧にある課題の順に進めてください。
+仕様参照とヒントしか表示されない場合も、実装課題はあります。[Step05.csを開きます](../../src/Learning/Step05.cs)。ファイルを開いて、このStepのプロジェクトをビルドし、タスク一覧の表示を再確認してください。入口は `TODO[Step05-01-00]-[00]` です。
+
+タスク一覧の項目番号には末尾に `-00` を付けます。例えばStep05-01の入口は `Step05-01-00`、その子は `Step05-01-01-00` です。これにより枝が増えても親→子→孫の順に並びます。
+
+## このステップのツリー
+
+```text
+Step05-01 完成済みの合法手生成を呼び、指し手の列を返す。【入口・初回に実装】
+├─ Step05-01-01 駒の動きと進路から、移動先に届くかを判定する。【任意の枝】
+│  └─ Step05-01-01-01 飛び道具の途中に障害物がないかを調べる。【任意の枝】
+├─ Step05-01-02 駒取り・成り・駒打ちを反映した次の局面を作る。【任意の枝】
+├─ Step05-01-03 指定した側の玉が王手かを判定する。【任意の枝】
+└─ Step05-01-04 指定した筋に手番側の歩があるかを調べる。【任意の枝】
+```
+
+枝は全部終わらせるチェックリストではありません。知りたい枝を選び、つまずいたら借用を残して別の枝や次のStepへ進めます。番号は改善で飛び番になることがあります。
+
+## 何を作るか
+
+最初は `Step05.cs` の入口メソッドだけを実装します。用意済みの呼び出し先へ入力を渡し、結果を呼び出し元へ返します。起動・表示・切替設定は準備済みです。
+
+## データの持ち方・道具の使い方
+
+Positionは指す前の局面、Moveは指し手です。`position.Board` と `Hands` は盤と駒台のコピーを返します。手番は `BlackToMove`（trueが先手）。盤の添字は0～80（0が９一、80が１九）です。`move.ToUsi()` で指し手を通信の表記にします。
+
+各メソッドのドキュメントコメントで、引数・戻り値・副作用を確認してください。共通の仕様は `docs/References` にあります。
 
 ## 実装すること
 
-1. 完成済みの入力解析を使って局面を受け取り、指定された着手列を順に反映する。SFENの手番・持ち駒・開始局面の解析と検証は実装しない。
-2. 駒の移動、進路をふさぐ駒、成り、取った駒の持ち駒化、駒打ちを扱う。
-3. 自玉を王手にさらす手、二歩、行き所のない駒、打ち歩詰めなどの禁じ手を除く。
-4. 指し手をUSI表記へ変換する。１行１手の確認用出力は準備済み。指し手の良し悪しや探索は扱わない。
+### Step05-01：完成済みの合法手生成を呼び、指し手の列を返す。
 
-使う土台：Step02〜04を土台にする。駒を動かす規則はこの段階で加える。
+[実装するメソッド `Generate`](../../src/Learning/Step05.cs)
 
-取り次ぎ・起動・確認用表示などの共通用具は準備済みです。
+入口は未実装です。仕様参照で入力・出力の役割を確認し、完成済みの部品を呼んでください。ヒントには呼び方があります。
 
-## 実装する順番
+**入力：** `position`：指す前の局面。BoardとHandsはコピーです。 / `allowDrops`：trueなら駒打ちも生成します。falseなら盤上の駒の移動だけです。
 
-- [ ] **Step05-01** [Pieces.cs](../../src/Engine/Foundation/Step05_LegalPosition/Pieces.cs) — `Exists`
-  空マスと駒を区別する。
+**返すもの・守ること：** 自玉を王手にさらさない合法手の列。合法手がなければ空。 通常移動・成り・駒打ちと、二歩・打ち歩詰めを扱います。
 
-  **実装前に必ず読む：** [仕様参照](../docs/Step05/Step05-01-Spec.cs)
+### Step05-01-01：駒の動きと進路から、移動先に届くかを判定する。
 
-- [ ] **Step05-02** [Pieces.cs](../../src/Engine/Foundation/Step05_LegalPosition/Pieces.cs) — `Square`
-  配列の位置をUSIのマス表記に変換する。
+[実装するメソッド `CanReach`](../../src/Learning/Step05.cs)
 
-  **実装前に必ず読む：** [仕様参照](../docs/Step05/Step05-02-Spec.cs)
+初期状態は本物の楓の処理を呼びます。自作するときは、このメソッド内の借用の呼び出しを自分の処理に置き換えます。失敗や例外を検出して自動で借用に戻す処理はありません。
 
-- [ ] **Step05-03** [Pieces.cs](../../src/Engine/Foundation/Step05_LegalPosition/Pieces.cs) — `ToUsi`
-  指し手をUSIの文字列にする。
+**入力：** `position`：指す前の局面。BoardとHandsはコピーです。 / `piece`：移動する駒。種類と先後を持ちます。 / `from`：移動元のマス番号。0～80。 / `to`：移動先のマス番号。0～80。
 
-  **実装前に必ず読む：** [仕様参照](../docs/Step05/Step05-03-Spec.cs)
+**返すもの・守ること：** 駒の動きと進路で届くならtrue。 移動先の味方駒や、自玉が王手になるかは呼び出し側が調べます。
 
-- [ ] **Step05-04** [Position.LegalMoves.cs](../../src/Engine/Foundation/Step05_LegalPosition/Position.LegalMoves.cs) — `Side`
-  先手・後手を持ち駒配列の添字に変換する。
+### Step05-01-01-01：飛び道具の途中に障害物がないかを調べる。
 
-  **実装前に必ず読む：** [仕様参照](../docs/Step05/Step05-04-Spec.cs)
+[実装するメソッド `PathClear`](../../src/Learning/Step05.cs)
 
-- [ ] **Step05-05** [Position.LegalMoves.cs](../../src/Engine/Foundation/Step05_LegalPosition/Position.LegalMoves.cs) — `ReadPiece`
-  駒の文字を駒の種類に変換する。
+初期状態は本物の楓の処理を呼びます。自作するときは、このメソッド内の借用の呼び出しを自分の処理に置き換えます。失敗や例外を検出して自動で借用に戻す処理はありません。
 
-  **実装前に必ず読む：** [仕様参照](../docs/Step05/Step05-05-Spec.cs)
+**入力：** `position`：指す前の局面。BoardとHandsはコピーです。 / `from`：移動元のマス番号。0～80。 / `to`：移動先のマス番号。0～80。 / `dx`：移動先の列－移動元の列。飛車か角か香車の進路です。 / `dy`：移動先の段－移動元の段。fromとtoは異なります。
 
-- [ ] **Step05-06** [Position.LegalMoves.cs](../../src/Engine/Foundation/Step05_LegalPosition/Position.LegalMoves.cs) — `Promoted`
-  成る前の種類から成駒の種類を求める。
+**返すもの・守ること：** 移動元と移動先の間に駒がなければtrue。 両端のマスは調べません。移動先まで一直線という前提です。
 
-  **実装前に必ず読む：** [仕様参照](../docs/Step05/Step05-06-Spec.cs)
+### Step05-01-02：駒取り・成り・駒打ちを反映した次の局面を作る。
 
-- [ ] **Step05-07** [Position.LegalMoves.cs](../../src/Engine/Foundation/Step05_LegalPosition/Position.LegalMoves.cs) — `Unpromoted`
-  成駒を元の種類に戻す。
+[実装するメソッド `Apply`](../../src/Learning/Step05.cs)
 
-  **実装前に必ず読む：** [仕様参照](../docs/Step05/Step05-07-Spec.cs)
+初期状態は本物の楓の処理を呼びます。自作するときは、このメソッド内の借用の呼び出しを自分の処理に置き換えます。失敗や例外を検出して自動で借用に戻す処理はありません。
 
-- [ ] **Step05-08** [Position.LegalMoves.cs](../../src/Engine/Foundation/Step05_LegalPosition/Position.LegalMoves.cs) — `FarRank`
-  手番側から見た、相手陣側からの段数を求める。
+**入力：** `position`：指す前の局面。BoardとHandsはコピーです。 / `move`：指す前の局面で生成された合法手。
 
-  **実装前に必ず読む：** [仕様参照](../docs/Step05/Step05-08-Spec.cs)
+**返すもの・守ること：** 着手後の新しいPosition。手番が反転します。 元の局面は変更しません。PartsとPly+1も引き継ぎます。
 
-- [ ] **Step05-09** [Position.LegalMoves.cs](../../src/Engine/Foundation/Step05_LegalPosition/Position.LegalMoves.cs) — `DeadRank`
-  そこに置くと動けなくなる駒かを調べる。
+コピーした盤と駒台を変更し、`Position.Create(board, hands, !position.BlackToMove, position.Ply + 1, position.Parts)` で次の局面を返せます。成り・成り戻しには `Position.PromotePiece(kind)` / `UnpromotePiece(kind)` も使えます。
 
-  **実装前に必ず読む：** [仕様参照](../docs/Step05/Step05-09-Spec.cs)
+### Step05-01-03：指定した側の玉が王手かを判定する。
 
-- [ ] **Step05-12** [Position.cs](../../src/Engine/Foundation/Step05_LegalPosition/Position.cs) — `ReadBoard`
-  文字で表した盤をPieceの配列へ変換する。
+[実装するメソッド `InCheck`](../../src/Learning/Step05.cs)
 
-  **実装前に必ず読む：** [仕様参照](../docs/Step05/Step05-12-Spec.cs)
+初期状態は本物の楓の処理を呼びます。自作するときは、このメソッド内の借用の呼び出しを自分の処理に置き換えます。失敗や例外を検出して自動で借用に戻す処理はありません。
 
-- [ ] **Step05-13** [Position.cs](../../src/Engine/Foundation/Step05_LegalPosition/Position.cs) — `Start`
-  平手初期局面を作る。
+**入力：** `position`：指す前の局面。BoardとHandsはコピーです。 / `side`：王手か調べる側。trueが先手、falseが後手。
 
-  **実装前に必ず読む：** [仕様参照](../docs/Step05/Step05-13-Spec.cs)
+**返すもの・守ること：** 指定した側の玉が相手の駒に狙われていればtrue。 盤には先後それぞれの玉がある前提です。
 
-- [ ] **Step05-17** [Position.LegalMoves.cs](../../src/Engine/Foundation/Step05_LegalPosition/Position.LegalMoves.cs) — `PathClear`
-  飛び道具の途中に駒がないかを調べる。
+### Step05-01-04：指定した筋に手番側の歩があるかを調べる。
 
-  **実装前に必ず読む：** [仕様参照](../docs/Step05/Step05-17-Spec.cs)
+[実装するメソッド `PawnInFile`](../../src/Learning/Step05.cs)
 
-- [ ] **Step05-18** [Position.LegalMoves.cs](../../src/Engine/Foundation/Step05_LegalPosition/Position.LegalMoves.cs) — `CanReach`
-  駒の動きとPathClearを使い、移動先に届くかを調べる。
+初期状態は本物の楓の処理を呼びます。自作するときは、このメソッド内の借用の呼び出しを自分の処理に置き換えます。失敗や例外を検出して自動で借用に戻す処理はありません。
 
-  **実装前に必ず読む：** [仕様参照](../docs/Step05/Step05-18-Spec.cs)
+**入力：** `position`：指す前の局面。BoardとHandsはコピーです。 / `file`：調べる筋。９筋が0、１筋が8です。
 
-- [ ] **Step05-19** [Position.LegalMoves.cs](../../src/Engine/Foundation/Step05_LegalPosition/Position.LegalMoves.cs) — `PawnInFile`
-  同じ筋に自分の歩があるかを調べる。
+**返すもの・守ること：** 手番側の成っていない歩がその筋にあればtrue。 相手の歩、と金は数えません。
 
-  **実装前に必ず読む：** [仕様参照](../docs/Step05/Step05-19-Spec.cs)
+## 借用と自作の確認
 
-- [ ] **Step05-20** [Position.LegalMoves.cs](../../src/Engine/Foundation/Step05_LegalPosition/Position.LegalMoves.cs) — `Apply`
-  １手進めた新しい局面を作る。
-
-  **実装前に必ず読む：** [仕様参照](../docs/Step05/Step05-20-Spec.cs)
-
-- [ ] **Step05-21** [Position.LegalMoves.cs](../../src/Engine/Foundation/Step05_LegalPosition/Position.LegalMoves.cs) — `InCheck`
-  玉が相手の駒に狙われているかを調べる。
-
-  **実装前に必ず読む：** [仕様参照](../docs/Step05/Step05-21-Spec.cs)
-
-- [ ] **Step05-22** [Position.LegalMoves.cs](../../src/Engine/Foundation/Step05_LegalPosition/Position.LegalMoves.cs) — `LegalMoves`
-  準備した判定をまとめ、合法手を列挙する。打ち歩詰めの確認では自分自身も呼ぶ。
-
-  **実装前に必ず読む：** [仕様参照](../docs/Step05/Step05-22-Spec.cs)
-
-- [ ] **Step05-26** [Position.cs](../../src/Engine/Foundation/Step05_LegalPosition/Position.cs) — `FindLegalMove`
-  USI文字列に合う合法手を探す。
-
-  **実装前に必ず読む：** [仕様参照](../docs/Step05/Step05-26-Spec.cs)
-
-- [ ] **Step05-27** [Position.cs](../../src/Engine/Foundation/Step05_LegalPosition/Position.cs) — `FromCommand`
-  入力された初期局面と指し手列から、現在の局面を作る。
-
-  **実装前に必ず読む：** [仕様参照](../docs/Step05/Step05-27-Spec.cs)
-
-１つ書いたら保存してビルドします。途中では、未実装のメソッドを呼ぶとNotImplementedExceptionで止まることがあります。一覧が終わったら、次の自動判定へ進みます。
-
-<details>
-<summary>準備済みの部品（実装不要）</summary>
-
-- Step05-10：`Position` — 局面のデータをフィールドへ保存する初期化。
-- Step05-11：`BlackToMove` — 保持した手番を公開するアクセサー。
-- Step05-14：`ReadSfen` — SFEN入力の解析・検証は完成済み。初回は呼び出し元で引数と戻り値を使う。
-- Step05-15：`ReadCommandStart` — SFEN入力の解析・検証は完成済み。初回は呼び出し元で引数と戻り値を使う。
-- Step05-16：`CheckSearchTime` — 各処理が共有する時計の監視用具。
-- Step05-23：`AllLegalMoves` — 合法手を公開するだけの取り次ぎ。
-- Step05-24：`After` — 局面を進める処理を公開するだけの取り次ぎ。
-- Step05-25：`ResearchInCheck` — 王手の判定を公開するだけの取り次ぎ。
-
-</details>
+`src/Learning/StepNN.cs` の各メソッド末尾が借用の呼び出しなら借用中です。自作に置き換えたら、コメントの「借用中」を「自作」に変えて記録できます。判定では実際の差し替えが使われます。
+借用した親の処理も、登録された自作の子部品を呼びます。例えば合法手生成を借りたまま、進路の障害物チェックだけを自作できます。
 
 ## 実装後の判定
 
@@ -210,34 +149,21 @@ PASSは用意した動作例を通過した意味です。すべての局面の�
 
 USIの段階を手動で起動した場合、画面が止まって見えてもコマンド入力を待っていることがあります。手動確認を終えるときはquitを入力します。自動判定では、この操作も判定ツールが行います。
 
-<details>
-<summary>手動で確かめる動作例・お手本の実行（任意）</summary>
+**初回の合格は入口の動作を確認した意味です。借用を使ってPASSしても、内部まで自作できたことを意味しません。** 任意の枝を自作した後も同じ確認を実行し、Guideの要件と照合します。
 
-- 平手開始局面の合法手が重複なく30手で、7g7f と 2g2f を含むこと。
-- 引数に "startpos moves 7g7f 3c3d" を渡し、移動後の局面の手を出すこと。
-- 王手中の局面、成りや駒打ちの局面を自分でも用意し、禁じ手が混じらないか確認する。
+## 再挑戦・教材を更新するとき
 
-お手本を動かす場合は、リポジトリーのルートで次を実行します。自分の実装と出力を比べてください。
+同じStepの教材だけ更新する場合は、デプロイの指定に `--refresh` を付けて確認し、安全なら `--apply` も付けます。編集済みの `src` は保持します。新方式のコードは `src/Learning/` に追加し、以前の方式で書いたコードは残します。
+再挑戦したいメソッドは、自分のコードをsrcの外へ.txtとして保管してから、配布元starterの同じメソッドを参考に戻してください。更新コマンドで解答を強制初期化しません。
+
+ライブラリーのソースとビルド用プロジェクトは `libraries/KifuwarabeShogiMaple.Library/` に配置されます。元の配布元やNASがなくてもビルドできます。通常は編集せず、学習者の実装は `src/` に置いてください。
+
+## 次に進む
+
+入口がPASSしたら、任意の枝を残してStep06へ進めます。配布元で次のデプロイを確認し、配置するときは `--apply` を追加します。
 
 ```powershell
-dotnet run --project Lessons000_Basic/KifuwarabeShogiMaple.Step05_LegalMove -c Release
+python Scripts/Deploy-Starter.py --config lesson-workspace.local.json --step 6
 ```
-
-入力例・出力の条件は確認用です。クラス名や処理の書き方まで一致させる必要はありません。まず動作を自分の言葉で説明してから作ってみてください。
-
-</details>
-
-## 必要なときに開く資料
-
-- [このStepの仕様参照先一覧](../docs/Step05/Step05-Specifications.md)
-- [ヒント一覧](hints/Step05-Hints.md)
-- [項目別ヒント](hints/tasks/Step05-HintIndex.md)
-
-仕様には共通の規約が、メソッドのドキュメントコメントには引数・戻り値・副作用が書かれています。実装要件は必須、ヒントは任意です。
-- [Engine/Foundation/Step05_LegalPosition/Pieces.cs](../../src/Engine/Foundation/Step05_LegalPosition/Pieces.cs)
-- [Engine/Foundation/Step05_LegalPosition/Position.cs](../../src/Engine/Foundation/Step05_LegalPosition/Position.cs)
-- [Engine/Foundation/Step05_LegalPosition/Position.LegalMoves.cs](../../src/Engine/Foundation/Step05_LegalPosition/Position.LegalMoves.cs)
-- [Engine/Foundation/Step05_LegalPosition/Position.TimeLimit.cs](../../src/Engine/Foundation/Step05_LegalPosition/Position.TimeLimit.cs)
-- [Engine/Foundation/Step02_EmptyBoard/Board.cs](../../src/Engine/Foundation/Step02_EmptyBoard/Board.cs)
-- [Engine/Foundation/Step03_InitialPosition/InitialBoard.cs](../../src/Engine/Foundation/Step03_InitialPosition/InitialBoard.cs)
-- [Engine/Foundation/Step04_SfenBoard/SfenBoard.cs](../../src/Engine/Foundation/Step04_SfenBoard/SfenBoard.cs)
+- [Learning/Step04.cs](../../src/Learning/Step04.cs)
+- [Learning/Step05.cs](../../src/Learning/Step05.cs)

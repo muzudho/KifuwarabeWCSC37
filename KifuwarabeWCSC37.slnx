@@ -7,5 +7,6 @@
     <Project Path="KifuwarabeWCSC37/studies/Step03/Step03.csproj" />
     <Project Path="KifuwarabeWCSC37/studies/Step04/Step04.csproj" />
     <Project Path="KifuwarabeWCSC37/studies/Step05/Step05.csproj" />
+    <Project Path="KifuwarabeWCSC37/libraries/KifuwarabeShogiMaple.Library/KifuwarabeShogiMaple.Library.csproj" />
   </Folder>
 </Solution>

@@ -1,0 +1,23 @@
+// Generated from Reference by Scripts/Update-BorrowedLessons.py.
+namespace KifuwarabeShogiMaple.Library;
+
+public sealed partial class Position
+{
+    private static readonly int[] PieceValues = [0, 100, 300, 320, 450, 550, 800, 1000, 0, 550, 550, 550, 550, 1000, 1200];
+    public int ResearchEvaluation => Material(black);
+    // 子局面を評価せず、手の捕獲・成り情報だけで順序を決める。
+    public int ResearchOrderScore(Move move) => PieceValues[(int)board[move.To].Kind] * 2 +
+        (move.Promote ? PieceValues[(int)Promoted(board[move.From].Kind)] - PieceValues[(int)board[move.From].Kind] : 0);
+    public int Material(bool own) =>
+        Parts?.Material is { } implementation ? implementation(this, own) : BorrowedMaterial(own);
+
+    public int BorrowedMaterial(bool own)
+    {
+        var score = 0;
+        foreach (var piece in board)
+            score += LessonValue(piece.Kind) * (piece.Black == own ? 1 : -1);
+        for (var kind = PieceKind.Pawn; kind <= PieceKind.Rook; kind++)
+            score += (hands[Side(own), (int)kind] - hands[Side(!own), (int)kind]) * LessonValue(kind);
+        return score;
+    }
+}
